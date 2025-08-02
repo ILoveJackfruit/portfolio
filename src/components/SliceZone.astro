@@ -1,0 +1,22 @@
+---
+// src/components/SliceZone.astro
+import PhotoGrid from './slices/PhotoGrid.astro'
+import type { Content } from '@prismicio/client'
+
+type Props = {
+  slices: Content.HomepageDocumentDataBodySlice[]
+}
+
+const components = {
+  photo_grid: PhotoGrid, // Note: Prismic typically uses snake_case
+}
+
+const { slices } = Astro.props
+---
+
+{
+  slices.map((slice) => {
+    const Component = components[slice.slice_type as keyof typeof components]
+    return Component && <Component slice={slice} />
+  })
+}

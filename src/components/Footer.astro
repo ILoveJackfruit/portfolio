@@ -1,75 +1,62 @@
 ---
-import Icon from './Icon.astro';
+type Props = {
+  class?: string
+}
 
-const currentYear = new Date().getFullYear();
+const currentYear = new Date().getFullYear()
 ---
 
-<footer>
-	<div class="group">
-		<p>
-			Designed & Developed in Portland with <a href="https://astro.build/">Astro</a>
-			<Icon icon="rocket-launch" size="1.2em" />
-		</p>
-		<p>&copy; {currentYear} Jeanine White</p>
-	</div>
-	<p class="socials">
-		<a href="https://twitter.com/me"> Twitter</a>
-		<a href="https://github.com/me"> GitHub</a>
-		<a href="https://codepen.io/me"> CodePen</a>
-	</p>
+<footer class:list={Astro.props.class}>
+  <div class="site-name">Johanna Maria Dietz</div>
+  <div class="columns">
+    <div class="info">
+      <div>
+        E-Mail:
+        <a href="mailto:contact@johannamariadietz.com"
+          >contact@johannamariadietz.com</a
+        >
+        <br />
+        Instagram:
+        <a
+          href="https://www.instagram.com/johannamariadietz/"
+          target="_blank"
+          title="@johannamariadietz">@johannamariadietz</a
+        >
+      </div>
+    </div>
+    <div class="copyright">
+      © 2024 Johanna Maria Dietz <br />
+      <a href="/impressum" title="Impressum">Impressum</a>
+    </div>
+  </div>
 </footer>
+
 <style>
-	footer {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
-		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
-		color: var(--gray-400);
-		font-size: var(--text-sm);
-	}
+  footer {
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
 
-	footer a {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
+  .site-name {
+    font-weight: bold;
+    font-size: 1.125rem;
+    margin-bottom: 10px;
+  }
 
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
-	}
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 
-	.group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
 
-	.socials {
-		display: flex;
-		justify-content: center;
-		gap: 1rem;
-		flex-wrap: wrap;
-	}
-
-	@media (min-width: 50em) {
-		footer {
-			flex-direction: row;
-			justify-content: space-between;
-			padding: 2.5rem 5rem;
-		}
-
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
-
-		.socials {
-			justify-content: flex-end;
-		}
-	}
+  .copyright {
+    @media (min-width: 768px) {
+      text-align: right;
+    }
+  }
 </style>

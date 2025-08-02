@@ -1,0 +1,43 @@
+---
+import '../styles/reset.css'
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Head from '../components/Head.astro'
+import Header from '../components/Header.astro'
+
+interface Props {
+  title?: string | undefined
+  description?: string | undefined
+}
+
+const { title, description } = Astro.props
+---
+
+<html lang="en">
+  <Head title={title} description={description} />
+  <body>
+    <div class="grid">
+      <Header class="container" />
+      <div class="container">
+        <slot />
+      </div>
+      <Footer class="container" />
+    </div>
+
+    <script>
+      // Add “loaded” class once the document has completely loaded.
+      addEventListener('load', () =>
+        document.documentElement.classList.add('loaded')
+      )
+    </script>
+  </body>
+</html>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100dvh;
+    min-height: 100vh;
+  }
+</style>

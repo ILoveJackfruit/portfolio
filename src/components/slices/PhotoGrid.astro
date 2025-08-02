@@ -1,0 +1,39 @@
+---
+import type { HomepageDocumentDataBodyPhotoGridSlice } from '#types/cms'
+import { Image } from 'astro:assets'
+import { asHTML } from '@prismicio/helpers'
+
+type Props = {
+  slice: HomepageDocumentDataBodyPhotoGridSlice
+}
+
+const { slice } = Astro.props
+---
+
+<section class="photo-grid">
+  {slice.primary.title && <h2>{slice.primary.title}</h2>}
+  <div class="grid">
+    {
+      slice.items.map((item) => {
+        if (!item.image || !item.image.url) {
+          return null
+        }
+
+        return (
+          <div class="photo-item">
+            <figure>
+              <Image
+                src={item.image.url}
+                alt={item.image.alt || ''}
+                width={item.image.dimensions?.width || 800}
+                height={item.image.dimensions?.height || 600}
+                loading="lazy"
+              />
+              {item.caption && <figcaption set:html={asHTML(item.caption)} />}
+            </figure>
+          </div>
+        )
+      })
+    }
+  </div>
+</section>
