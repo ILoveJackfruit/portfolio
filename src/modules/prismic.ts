@@ -14,6 +14,10 @@ const routes = [
     type: 'page',
     path: '/:uid',
   },
+  {
+    type: 'project',
+    path: '/projects/:uid',
+  },
 ]
 
 /**
@@ -23,15 +27,3 @@ const routes = [
 export const prismicClient = prismic.createClient(entrypoint, {
   routes,
 })
-
-export function getAllPages() {
-  return prismicClient.getAllByType('page')
-}
-
-export function getHomepage() {
-  return prismicClient.getSingle('homepage')
-}
-
-export function getAllProjects() {
-  return prismicClient.getAllByType('project')
-}

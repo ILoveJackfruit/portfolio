@@ -239,9 +239,24 @@ export interface ProjectDocumentDataBodyPhotoGridSliceItem {
 export type ProjectDocumentDataBodyPhotoGridSlice = prismic.Slice<"photo_grid", Simplify<ProjectDocumentDataBodyPhotoGridSlicePrimary>, Simplify<ProjectDocumentDataBodyPhotoGridSliceItem>>
 
 /**
+ * Primary content in *Project → Slice zone → Rich Text → Primary*
+ */
+export interface ProjectDocumentDataBodyRichTextSlicePrimary {
+	/**
+	 * content field in *Project → Slice zone → Rich Text → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.body[].rich_text.primary.content
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	content: prismic.RichTextField;
+}
+
+/**
  * Slice for *Project → Slice zone*
  */
-export type ProjectDocumentDataBodyRichTextSlice = prismic.Slice<"rich_text", Record<string, never>, never>
+export type ProjectDocumentDataBodyRichTextSlice = prismic.Slice<"rich_text", Simplify<ProjectDocumentDataBodyRichTextSlicePrimary>, never>
 
 type ProjectDocumentDataBodySlice = ProjectDocumentDataBodyPhotoGridSlice | ProjectDocumentDataBodyRichTextSlice
 
@@ -272,6 +287,17 @@ interface ProjectDocumentData {
 	thumbnail: prismic.ImageField<never>;
 	
 	/**
+	 * Excerpt field in *Project*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.excerpt
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	excerpt: prismic.RichTextField;
+	
+	/**
 	 * Slice zone field in *Project*
 	 *
 	 * - **Field Type**: Slice Zone
@@ -292,7 +318,7 @@ interface ProjectDocumentData {
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type ProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ProjectDocumentData>, "project", Lang>;
+export type ProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ProjectDocumentData>, "project", Lang>;
 
 /**
  * Item in *page_projects → projects*
@@ -345,7 +371,7 @@ interface ProjectsPageDocumentData {
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type ProjectsPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ProjectsPageDocumentData>, "projects_page", Lang>;
+export type ProjectsPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ProjectsPageDocumentData>, "projects_page", Lang>;
 
 export type AllDocumentTypes = ContactDocument | HomepageDocument | PageDocument | ProjectDocument | ProjectsPageDocument;
 
@@ -377,6 +403,7 @@ declare module "@prismicio/client" {
 			ProjectDocumentData,
 			ProjectDocumentDataBodyPhotoGridSlicePrimary,
 			ProjectDocumentDataBodyPhotoGridSliceItem,
+			ProjectDocumentDataBodyRichTextSlicePrimary,
 			ProjectDocumentDataBodySlice,
 			ProjectsPageDocument,
 			ProjectsPageDocumentData,

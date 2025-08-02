@@ -2,13 +2,17 @@
 // src/components/SliceZone.astro
 import PhotoGrid from './slices/PhotoGrid.astro'
 import type { Content } from '@prismicio/client'
+import RichText from './slices/RichText.astro'
 
 type Props = {
-  slices: Content.HomepageDocumentDataBodySlice[]
+  slices:
+    | Content.HomepageDocumentDataBodySlice[]
+    | Content.ProjectDocumentDataBodySlice[]
 }
 
 const components = {
-  photo_grid: PhotoGrid, // Note: Prismic typically uses snake_case
+  photo_grid: PhotoGrid,
+  rich_text: RichText,
 }
 
 const { slices } = Astro.props
@@ -16,7 +20,14 @@ const { slices } = Astro.props
 
 {
   slices.map((slice) => {
-    const Component = components[slice.slice_type as keyof typeof components]
-    return Component && <Component slice={slice} />
+    if (slice.slice_type === 'photo_grid') {
+      return <PhotoGrid slice={slice} />
+    }
+
+    if (slice.slice_type === 'rich_text') {
+      return <RichText slice={slice} />
+    }
+
+    return null
   })
 }

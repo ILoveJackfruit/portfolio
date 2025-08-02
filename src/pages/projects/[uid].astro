@@ -1,0 +1,40 @@
+---
+import RootLayout from '../../layouts/RootLayout.astro'
+import { prismicClient } from '../../modules/prismic'
+import SliceZone from '../../components/SliceZone.astro'
+import type { ProjectDocument } from '../../types.generated'
+
+type Params = {
+  uid: string
+}
+
+type Props = ProjectDocument
+
+export async function getStaticPaths() {
+  const allPages = await prismicClient.getAllByType('project')
+
+  const paths = allPages.map((page) => ({
+    params: { uid: page.uid },
+    props: page,
+  }))
+
+  return paths
+}
+
+const page = Astro.props
+const slices = page.data.body
+---
+
+<RootLayout>
+  <article class="article">
+    <h2>{page.data.title}</h2>
+    <SliceZone slices={slices} />
+  </article>
+</RootLayout>
+
+<style>
+  h2 {
+    text-align: center;
+    margin: 40px 0 60px 0;
+  }
+</style>

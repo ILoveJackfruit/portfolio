@@ -1,0 +1,15 @@
+---
+import { asHTML } from '@prismicio/helpers'
+import type { ProjectDocumentDataBodyRichTextSlice } from '../../types.generated'
+
+type Props = {
+  slice: ProjectDocumentDataBodyRichTextSlice
+}
+
+const { slice } = Astro.props
+console.log(slice)
+---
+
+<div class="rich-text">
+  {slice.primary.content && <div set:html={asHTML(slice.primary.content)} />}
+</div>

@@ -1,14 +1,18 @@
 ---
-import type { HomepageDocumentDataBodyPhotoGridSlice } from '#types/cms'
+import type {
+  HomepageDocumentDataBodyPhotoGridSlice,
+  ProjectDocumentDataBodyPhotoGridSlice,
+} from '#types/cms'
 import { Image } from 'astro:assets'
 import { asHTML, asText } from '@prismicio/helpers'
 
 type Props = {
-  slice: HomepageDocumentDataBodyPhotoGridSlice
+  slice:
+    | HomepageDocumentDataBodyPhotoGridSlice
+    | ProjectDocumentDataBodyPhotoGridSlice
 }
 
 const { slice } = Astro.props
-console.l
 ---
 
 {slice.primary.section_title && <h2>{slice.primary.section_title}</h2>}

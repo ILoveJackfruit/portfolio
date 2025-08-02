@@ -1,10 +1,9 @@
 ---
 import RootLayout from '../layouts/RootLayout.astro'
-import { asHTML, asText } from '@prismicio/helpers'
-import { getHomepage } from '../modules/prismic'
+import { prismicClient } from '../modules/prismic'
 import SliceZone from '../components/SliceZone.astro'
 
-const page = await getHomepage()
+const page = await prismicClient.getSingle('homepage')
 const slices = page.data.body
 ---
 
