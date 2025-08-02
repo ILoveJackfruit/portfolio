@@ -30,6 +30,18 @@ const { title, description } = Astro.props
       addEventListener('load', () =>
         document.documentElement.classList.add('loaded')
       )
+
+      // Prevents right-click and drag on images to protect them.
+      document.addEventListener('contextmenu', function (event) {
+        const target = event.target as HTMLElement
+        if (target?.tagName === 'IMG') event.preventDefault()
+      })
+
+      // Prevents dragging images to protect them.
+      document.addEventListener('dragstart', function (event) {
+        const target = event.target as HTMLElement
+        if (target?.tagName === 'IMG') event.preventDefault()
+      })
     </script>
   </body>
 </html>

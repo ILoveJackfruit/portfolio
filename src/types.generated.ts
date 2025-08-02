@@ -76,6 +76,21 @@ export interface HomepageDocumentDataFdsafdsItem {
 }
 
 /**
+ * Primary content in *homepage → Slice zone → PhotoGrid → Primary*
+ */
+export interface HomepageDocumentDataBodyPhotoGridSlicePrimary {
+	/**
+	 * Section Title field in *homepage → Slice zone → PhotoGrid → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: homepage.body[].photo_grid.primary.section_title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	section_title: prismic.KeyTextField;
+}
+
+/**
  * Item content in *homepage → Slice zone → PhotoGrid → Items*
  */
 export interface HomepageDocumentDataBodyPhotoGridSliceItem {
@@ -113,7 +128,7 @@ export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 /**
  * Slice for *homepage → Slice zone*
  */
-export type HomepageDocumentDataBodyPhotoGridSlice = prismic.Slice<"photo_grid", Record<string, never>, Simplify<HomepageDocumentDataBodyPhotoGridSliceItem>>
+export type HomepageDocumentDataBodyPhotoGridSlice = prismic.Slice<"photo_grid", Simplify<HomepageDocumentDataBodyPhotoGridSlicePrimary>, Simplify<HomepageDocumentDataBodyPhotoGridSliceItem>>
 
 type HomepageDocumentDataBodySlice = HomepageDocumentDataBodyPhotoGridSlice
 
@@ -267,6 +282,7 @@ declare module "@prismicio/client" {
 			HomepageDocumentData,
 			HomepageDocumentDataGbfghfItem,
 			HomepageDocumentDataFdsafdsItem,
+			HomepageDocumentDataBodyPhotoGridSlicePrimary,
 			HomepageDocumentDataBodyPhotoGridSliceItem,
 			HomepageDocumentDataBodySlice,
 			PageDocument,
