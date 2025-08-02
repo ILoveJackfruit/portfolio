@@ -118,24 +118,7 @@ console.l
 </style>
 
 <script>
-  import PhotoSwipeLightbox from 'photoswipe/lightbox'
-  import PhotoSwipeDynamicCaption from 'photoswipe-dynamic-caption-plugin'
-
   import Masonry from 'masonry-layout'
-
-  const lightbox = new PhotoSwipeLightbox({
-    gallery: '[data-gallery]',
-    children: '[data-gallery-item]',
-    pswpModule: () => import('photoswipe'),
-    showHideAnimationType: 'zoom',
-  })
-
-  new PhotoSwipeDynamicCaption(lightbox, {
-    type: 'auto',
-    captionContent: '[data-pswp-caption]',
-  })
-
-  lightbox.init()
 
   const galleries = document.querySelectorAll('[data-gallery]')
   galleries.forEach((gallery) => {

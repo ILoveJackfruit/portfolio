@@ -62,25 +62,11 @@ interface ContactDocumentData {}
 export type ContactDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ContactDocumentData>, "contact", Lang>;
 
 /**
- * Item in *homepage → gbfghf*
- */
-export interface HomepageDocumentDataGbfghfItem {
-	
-}
-
-/**
- * Item in *homepage → fdsafds*
- */
-export interface HomepageDocumentDataFdsafdsItem {
-	
-}
-
-/**
- * Primary content in *homepage → Slice zone → PhotoGrid → Primary*
+ * Primary content in *page_home → Slice zone → PhotoGrid → Primary*
  */
 export interface HomepageDocumentDataBodyPhotoGridSlicePrimary {
 	/**
-	 * Section Title field in *homepage → Slice zone → PhotoGrid → Primary*
+	 * Section Title field in *page_home → Slice zone → PhotoGrid → Primary*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -91,11 +77,11 @@ export interface HomepageDocumentDataBodyPhotoGridSlicePrimary {
 }
 
 /**
- * Item content in *homepage → Slice zone → PhotoGrid → Items*
+ * Item content in *page_home → Slice zone → PhotoGrid → Items*
  */
 export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 	/**
-	 * image field in *homepage → Slice zone → PhotoGrid → Items*
+	 * image field in *page_home → Slice zone → PhotoGrid → Items*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -105,7 +91,7 @@ export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 	image: prismic.ImageField<never>;
 	
 	/**
-	 * Caption field in *homepage → Slice zone → PhotoGrid → Items*
+	 * Caption field in *page_home → Slice zone → PhotoGrid → Items*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -115,7 +101,7 @@ export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 	title: prismic.KeyTextField;
 	
 	/**
-	 * description field in *homepage → Slice zone → PhotoGrid → Items*
+	 * description field in *page_home → Slice zone → PhotoGrid → Items*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -126,40 +112,18 @@ export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 }
 
 /**
- * Slice for *homepage → Slice zone*
+ * Slice for *page_home → Slice zone*
  */
 export type HomepageDocumentDataBodyPhotoGridSlice = prismic.Slice<"photo_grid", Simplify<HomepageDocumentDataBodyPhotoGridSlicePrimary>, Simplify<HomepageDocumentDataBodyPhotoGridSliceItem>>
 
 type HomepageDocumentDataBodySlice = HomepageDocumentDataBodyPhotoGridSlice
 
 /**
- * Content for homepage documents
+ * Content for page_home documents
  */
 interface HomepageDocumentData {
 	/**
-	 * gbfghf field in *homepage*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.gbfghf[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	gbfghf: prismic.GroupField<Simplify<HomepageDocumentDataGbfghfItem>>;
-	
-	/**
-	 * fdsafds field in *homepage*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.fdsafds[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	fdsafds: prismic.GroupField<Simplify<HomepageDocumentDataFdsafdsItem>>;
-	
-	/**
-	 * Slice zone field in *homepage*
+	 * Slice zone field in *page_home*
 	 *
 	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
@@ -171,7 +135,7 @@ interface HomepageDocumentData {
 }
 
 /**
- * homepage document from Prismic
+ * page_home document from Prismic
  *
  * - **API ID**: `homepage`
  * - **Repeatable**: `false`
@@ -182,11 +146,11 @@ interface HomepageDocumentData {
 export type HomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomepageDocumentData>, "homepage", Lang>;
 
 /**
- * Content for Page documents
+ * Content for page_generic documents
  */
 interface PageDocumentData {
 	/**
-	 * title field in *Page*
+	 * title field in *page_generic*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -197,7 +161,7 @@ interface PageDocumentData {
 	title: prismic.RichTextField;
 	
 	/**
-	 * content field in *Page*
+	 * content field in *page_generic*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -209,7 +173,7 @@ interface PageDocumentData {
 }
 
 /**
- * Page document from Prismic
+ * page_generic document from Prismic
  *
  * - **API ID**: `page`
  * - **Repeatable**: `true`
@@ -219,47 +183,171 @@ interface PageDocumentData {
  */
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
-type ProjectsDocumentDataBodySlice = never
-
 /**
- * Content for Projects documents
+ * Primary content in *Project → Slice zone → PhotoGrid → Primary*
  */
-interface ProjectsDocumentData {
+export interface ProjectDocumentDataBodyPhotoGridSlicePrimary {
 	/**
-	 * Project Title field in *Projects*
+	 * Section Title field in *Project → Slice zone → PhotoGrid → Primary*
 	 *
-	 * - **Field Type**: Rich Text
+	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: projects.project_title
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 * - **API ID Path**: project.body[].photo_grid.primary.section_title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	project_title: prismic.RichTextField;
-	
-	/**
-	 * Slice zone field in *Projects*
-	 *
-	 * - **Field Type**: Slice Zone
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: projects.body[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/slices
-	 */
-	body: prismic.SliceZone<ProjectsDocumentDataBodySlice>;
+	section_title: prismic.KeyTextField;
 }
 
 /**
- * Projects document from Prismic
+ * Item content in *Project → Slice zone → PhotoGrid → Items*
+ */
+export interface ProjectDocumentDataBodyPhotoGridSliceItem {
+	/**
+	 * image field in *Project → Slice zone → PhotoGrid → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.body[].photo_grid.items.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Caption field in *Project → Slice zone → PhotoGrid → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.body[].photo_grid.items.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * description field in *Project → Slice zone → PhotoGrid → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.body[].photo_grid.items.description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+}
+
+/**
+ * Slice for *Project → Slice zone*
+ */
+export type ProjectDocumentDataBodyPhotoGridSlice = prismic.Slice<"photo_grid", Simplify<ProjectDocumentDataBodyPhotoGridSlicePrimary>, Simplify<ProjectDocumentDataBodyPhotoGridSliceItem>>
+
+/**
+ * Slice for *Project → Slice zone*
+ */
+export type ProjectDocumentDataBodyRichTextSlice = prismic.Slice<"rich_text", Record<string, never>, never>
+
+type ProjectDocumentDataBodySlice = ProjectDocumentDataBodyPhotoGridSlice | ProjectDocumentDataBodyRichTextSlice
+
+/**
+ * Content for Project documents
+ */
+interface ProjectDocumentData {
+	/**
+	 * title field in *Project*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * thumbnail field in *Project*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.thumbnail
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	thumbnail: prismic.ImageField<never>;
+	
+	/**
+	 * Slice zone field in *Project*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.body[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	body: prismic.SliceZone<ProjectDocumentDataBodySlice>;
+}
+
+/**
+ * Project document from Prismic
  *
- * - **API ID**: `projects`
+ * - **API ID**: `project`
  * - **Repeatable**: `true`
  * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type ProjectsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ProjectsDocumentData>, "projects", Lang>;
+export type ProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ProjectDocumentData>, "project", Lang>;
 
-export type AllDocumentTypes = ContactDocument | HomepageDocument | PageDocument | ProjectsDocument;
+/**
+ * Item in *page_projects → projects*
+ */
+export interface ProjectsPageDocumentDataProjectsItem {
+	/**
+	 * project field in *page_projects → projects*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: projects_page.projects[].project
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	project: prismic.ContentRelationshipField<"project">;
+}
+
+/**
+ * Content for page_projects documents
+ */
+interface ProjectsPageDocumentData {
+	/**
+	 * title field in *page_projects*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: projects_page.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * projects field in *page_projects*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: projects_page.projects[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	projects: prismic.GroupField<Simplify<ProjectsPageDocumentDataProjectsItem>>;
+}
+
+/**
+ * page_projects document from Prismic
+ *
+ * - **API ID**: `projects_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ProjectsPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ProjectsPageDocumentData>, "projects_page", Lang>;
+
+export type AllDocumentTypes = ContactDocument | HomepageDocument | PageDocument | ProjectDocument | ProjectsPageDocument;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -280,16 +368,19 @@ declare module "@prismicio/client" {
 			ContactDocumentData,
 			HomepageDocument,
 			HomepageDocumentData,
-			HomepageDocumentDataGbfghfItem,
-			HomepageDocumentDataFdsafdsItem,
 			HomepageDocumentDataBodyPhotoGridSlicePrimary,
 			HomepageDocumentDataBodyPhotoGridSliceItem,
 			HomepageDocumentDataBodySlice,
 			PageDocument,
 			PageDocumentData,
-			ProjectsDocument,
-			ProjectsDocumentData,
-			ProjectsDocumentDataBodySlice,
+			ProjectDocument,
+			ProjectDocumentData,
+			ProjectDocumentDataBodyPhotoGridSlicePrimary,
+			ProjectDocumentDataBodyPhotoGridSliceItem,
+			ProjectDocumentDataBodySlice,
+			ProjectsPageDocument,
+			ProjectsPageDocumentData,
+			ProjectsPageDocumentDataProjectsItem,
 			AllDocumentTypes
 		}
 	}

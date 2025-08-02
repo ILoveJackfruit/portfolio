@@ -1,7 +1,8 @@
 ---
 import '../styles/reset.css'
-import '../styles/global.css'
 import '../styles/photoswipe.css'
+import '../styles/global.css'
+import '../styles/article.css'
 import Footer from '../components/Footer.astro'
 import Head from '../components/Head.astro'
 import Header from '../components/Header.astro'
@@ -42,6 +43,25 @@ const { title, description } = Astro.props
         const target = event.target as HTMLElement
         if (target?.tagName === 'IMG') event.preventDefault()
       })
+    </script>
+
+    <script>
+      import PhotoSwipeLightbox from 'photoswipe/lightbox'
+      import PhotoSwipeDynamicCaption from 'photoswipe-dynamic-caption-plugin'
+
+      const lightbox = new PhotoSwipeLightbox({
+        gallery: '[data-gallery]',
+        children: '[data-gallery-item]',
+        pswpModule: () => import('photoswipe'),
+        showHideAnimationType: 'zoom',
+      })
+
+      new PhotoSwipeDynamicCaption(lightbox, {
+        type: 'auto',
+        captionContent: '[data-pswp-caption]',
+      })
+
+      lightbox.init()
     </script>
   </body>
 </html>

@@ -1,0 +1,78 @@
+p {
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+p code {
+  background-color: #eee;
+  padding: 0.05rem 0.2rem;
+  border: 1px solid #ccc;
+}
+
+ol,
+ul {
+  margin: 1rem;
+}
+
+ol li ol,
+ol li ul,
+ul li ol,
+ul li ul {
+  margin: 0 2rem;
+}
+
+ol li p,
+ul li p {
+  margin: 0;
+}
+
+dl {
+  font-family: monospace, monospace;
+}
+dl dt {
+  font-weight: bold;
+}
+dl dd {
+  margin: -1rem 0 1rem 1rem;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+blockquote {
+  padding-left: 1rem;
+  font-style: italic;
+  border-left: solid 1px #fa6432;
+}
+
+.title {
+  font-size: 2.5rem;
+}
+
+.subtitle {
+  font-weight: normal;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.tags {
+  margin-top: -1.5rrem;
+  padding-bottom: 1.5rem;
+}
+.tags li {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+figure {
+  margin: 1rem 0;
+}
+
+figure figcaption {
+  font-family: monospace, monospace;
+  font-size: 0.75rem;
+  text-align: center;
+  color: grey;
+}

@@ -17,13 +17,39 @@ export async function getStaticPaths() {
 
 const page = Astro.props
 const title = asText(page.data.title)
-const content = asHTML(page.data.content)
+const content = asHTML(page.data.content, null, {
+  image(payload) {
+    console.log(payload)
+
+    const imgTag = `
+      <img
+        src="${payload.node.url}"
+        alt="${payload.node.alt || ''}"
+        width="${payload.node.dimensions.width || 800}"
+        height="${payload.node.dimensions?.height || 600}"
+        loading="lazy"
+      />`
+
+    let output = imgTag
+
+    output = `
+      <a data-gallery-item
+        data-pswp-width="${payload.node.dimensions.width || 800}"
+        data-pswp-height="${payload.node.dimensions?.height || 600}"
+        href="${payload.node.linkTo?.url ?? '#'}"
+      >
+        ${imgTag}
+      </a>`
+
+    return `<p>${output}</p>`
+  },
+})
 ---
 
 <BaseLayout>
-  <article>
+  <article class="content" data-gallery>
     <h2 set:html={title} />
-    <div class="content" set:html={content} />
+    <Fragment set:html={content} />
   </article>
 </BaseLayout>
 

@@ -1,0 +1,45 @@
+---
+// import SliceZone from '../components/SliceZone.astro'
+import { asHTML, asText } from '@prismicio/helpers'
+import BaseLayout from '../layouts/RootLayout.astro'
+import { prismicClient } from '../modules/prismic'
+import type { ProjectDocument } from '#types/cms'
+
+const page = await prismicClient.getSingle('projects_page')
+const projects = await Promise.all(
+  page.data.projects.map(async (item) => {
+    const projectData: ProjectDocument = await prismicClient.getByID(
+      // @ts-expect-error - 🤷‍♂️
+      item.project.id
+    )
+    return {
+      href: `/projects/${projectData.uid}`,
+      title: projectData.data.title,
+    }
+  })
+)
+console.log(projects)
+---
+
+<BaseLayout>
+  <article>
+    <h2>projects</h2>
+    <div>
+      <!-- {
+        page.data.projects.map((item) => (
+          <div class="project">
+            <h3>{item.project.slug}</h3>
+            <a href={`/projects/${item.project.slug}`}>View Project</a>
+          </div>
+        ))
+      } -->
+    </div>
+  </article>
+
+  <style>
+    h2 {
+      text-align: center;
+      margin: 40px 0 60px 0;
+    }
+  </style>
+</BaseLayout>

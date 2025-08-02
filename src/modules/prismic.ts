@@ -20,14 +20,18 @@ const routes = [
  * A Prismic client for the project's repository. The client is used to query
  * content from the Prismic API.
  */
-const client = prismic.createClient(entrypoint, {
+export const prismicClient = prismic.createClient(entrypoint, {
   routes,
 })
 
-export async function getAllPages() {
-  return await client.getAllByType('page')
+export function getAllPages() {
+  return prismicClient.getAllByType('page')
 }
 
 export function getHomepage() {
-  return client.getSingle('homepage')
+  return prismicClient.getSingle('homepage')
+}
+
+export function getAllProjects() {
+  return prismicClient.getAllByType('project')
 }
