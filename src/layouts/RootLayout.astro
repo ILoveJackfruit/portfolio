@@ -1,6 +1,7 @@
 ---
 import '../styles/reset.css'
 import '../styles/global.css'
+import '../styles/photoswipe.css'
 import Footer from '../components/Footer.astro'
 import Head from '../components/Head.astro'
 import Header from '../components/Header.astro'
@@ -16,7 +17,7 @@ const { title, description } = Astro.props
 <html lang="en">
   <Head title={title} description={description} />
   <body>
-    <div class="grid">
+    <div class="layout">
       <Header class="container" />
       <div class="container">
         <slot />
@@ -34,7 +35,7 @@ const { title, description } = Astro.props
 </html>
 
 <style>
-  .grid {
+  .layout {
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-height: 100dvh;

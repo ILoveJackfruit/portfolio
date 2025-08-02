@@ -1,0 +1,11 @@
+@import 'photoswipe/style.css';
+@import 'photoswipe-dynamic-caption-plugin/photoswipe-dynamic-caption-plugin.css';
+
+.pswp__img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.pswp__img--placeholder--blank {
+  display: none !important;
+}

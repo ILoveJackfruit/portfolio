@@ -62,18 +62,17 @@ interface ContactDocumentData {}
 export type ContactDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ContactDocumentData>, "contact", Lang>;
 
 /**
- * Item in *homepage → portraits*
+ * Item in *homepage → gbfghf*
  */
-export interface HomepageDocumentDataPortraitsItem {
-	/**
-	 * image field in *homepage → portraits*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.portraits[].image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	image: prismic.ImageField<never>;
+export interface HomepageDocumentDataGbfghfItem {
+	
+}
+
+/**
+ * Item in *homepage → fdsafds*
+ */
+export interface HomepageDocumentDataFdsafdsItem {
+	
 }
 
 /**
@@ -91,14 +90,24 @@ export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 	image: prismic.ImageField<never>;
 	
 	/**
-	 * caption field in *homepage → Slice zone → PhotoGrid → Items*
+	 * Caption field in *homepage → Slice zone → PhotoGrid → Items*
 	 *
-	 * - **Field Type**: Rich Text
+	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.body[].photo_grid.items.caption
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 * - **API ID Path**: homepage.body[].photo_grid.items.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	caption: prismic.RichTextField;
+	title: prismic.KeyTextField;
+	
+	/**
+	 * description field in *homepage → Slice zone → PhotoGrid → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: homepage.body[].photo_grid.items.description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
 }
 
 /**
@@ -113,15 +122,26 @@ type HomepageDocumentDataBodySlice = HomepageDocumentDataBodyPhotoGridSlice
  */
 interface HomepageDocumentData {
 	/**
-	 * portraits field in *homepage*
+	 * gbfghf field in *homepage*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.portraits[]
+	 * - **API ID Path**: homepage.gbfghf[]
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	portraits: prismic.GroupField<Simplify<HomepageDocumentDataPortraitsItem>>;
+	gbfghf: prismic.GroupField<Simplify<HomepageDocumentDataGbfghfItem>>;
+	
+	/**
+	 * fdsafds field in *homepage*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: homepage.fdsafds[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	fdsafds: prismic.GroupField<Simplify<HomepageDocumentDataFdsafdsItem>>;
 	
 	/**
 	 * Slice zone field in *homepage*
@@ -245,7 +265,8 @@ declare module "@prismicio/client" {
 			ContactDocumentData,
 			HomepageDocument,
 			HomepageDocumentData,
-			HomepageDocumentDataPortraitsItem,
+			HomepageDocumentDataGbfghfItem,
+			HomepageDocumentDataFdsafdsItem,
 			HomepageDocumentDataBodyPhotoGridSliceItem,
 			HomepageDocumentDataBodySlice,
 			PageDocument,

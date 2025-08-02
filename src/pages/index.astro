@@ -5,7 +5,6 @@ import { getHomepage } from '../modules/prismic'
 import SliceZone from '../components/SliceZone.astro'
 
 const page = await getHomepage()
-console.log(page.data.body)
 const slices = page.data.body
 ---
 

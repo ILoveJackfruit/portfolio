@@ -1,7 +1,7 @@
 ---
 import type { HomepageDocumentDataBodyPhotoGridSlice } from '#types/cms'
 import { Image } from 'astro:assets'
-import { asHTML } from '@prismicio/helpers'
+import { asHTML, asText } from '@prismicio/helpers'
 
 type Props = {
   slice: HomepageDocumentDataBodyPhotoGridSlice
@@ -10,30 +10,116 @@ type Props = {
 const { slice } = Astro.props
 ---
 
-<section class="photo-grid">
+<section class="grid" data-gallery>
   {slice.primary.title && <h2>{slice.primary.title}</h2>}
-  <div class="grid">
-    {
-      slice.items.map((item) => {
-        if (!item.image || !item.image.url) {
-          return null
-        }
+  <div class="grid-sizer"></div>
+  {
+    slice.items.map((item) => {
+      if (!item.image || !item.image.url) {
+        return null
+      }
 
-        return (
-          <div class="photo-item">
+      return (
+        <div class="grid-item">
+          <a
+            href={item.image.url}
+            data-gallery-item
+            data-pswp-width={item.image.dimensions?.width || 800}
+            data-pswp-height={item.image.dimensions?.height || 600}
+          >
             <figure>
               <Image
                 src={item.image.url}
                 alt={item.image.alt || ''}
                 width={item.image.dimensions?.width || 800}
                 height={item.image.dimensions?.height || 600}
+                title={item.title || item.image.alt || ''}
                 loading="lazy"
               />
-              {item.caption && <figcaption set:html={asHTML(item.caption)} />}
             </figure>
-          </div>
-        )
-      })
-    }
-  </div>
+            {(item.title || item.description) && (
+              <figcaption data-pswp-caption>
+                <div class="image-title">{item.title}</div>
+                {item.description && (
+                  <div class="image-description">{item.description}</div>
+                )}
+              </figcaption>
+            )}
+          </a>
+        </div>
+      )
+    })
+  }
 </section>
+
+<style>
+  figure a {
+    display: block;
+    outline: none;
+  }
+
+  figcaption {
+    padding: 10px 5px 0 5px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+  }
+
+  .image-title {
+    font-weight: bold;
+    font-size: 1rem;
+  }
+
+  .image-description {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-top: 10px;
+  }
+
+  .grid-item {
+    position: relative;
+    float: left;
+    padding: 0 30px 60px 30px;
+
+    p,
+    h3 {
+      margin: 10px 5px 0;
+    }
+  }
+
+  .grid-sizer,
+  .grid-item {
+    width: 100%;
+
+    @media (min-width: 768px) {
+      width: 50%;
+    }
+  }
+</style>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox'
+  import PhotoSwipeDynamicCaption from 'photoswipe-dynamic-caption-plugin'
+
+  import Masonry from 'masonry-layout'
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: '[data-gallery]',
+    children: '[data-gallery-item]',
+    pswpModule: () => import('photoswipe'),
+    showHideAnimationType: 'zoom',
+  })
+
+  const captionPlugin = new PhotoSwipeDynamicCaption(lightbox, {
+    type: 'auto',
+    captionContent: '[data-pswp-caption]',
+  })
+
+  lightbox.init()
+
+  new Masonry('[data-gallery]', {
+    itemSelector: '.grid-item',
+    columnWidth: '.grid-sizer',
+    percentPosition: true,
+    horizontalOrder: true,
+  })
+</script>
