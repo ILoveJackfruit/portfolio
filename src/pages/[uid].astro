@@ -45,15 +45,10 @@ const content = asHTML(page.data.content, null, {
 ---
 
 <BaseLayout>
-  <article class="article" data-gallery>
-    <h2 set:html={title} />
-    <Fragment set:html={content} />
+  <article data-gallery>
+    <h2 class="page-title" set:html={title} />
+    <div class="article-content">
+      <Fragment set:html={content} />
+    </div>
   </article>
 </BaseLayout>
-
-<style>
-  h2 {
-    text-align: center;
-    margin: 40px 0 60px 0;
-  }
-</style>

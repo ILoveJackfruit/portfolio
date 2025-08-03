@@ -1,4 +1,5 @@
-.article {
+/** Use `.article-content` to style the content area of a page */
+.article-content {
   h1,
   h2,
   h3,

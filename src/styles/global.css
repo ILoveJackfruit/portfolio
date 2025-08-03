@@ -1,3 +1,7 @@
+@view-transition {
+  navigation: auto;
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   background-color: #fff;
@@ -60,4 +64,9 @@ h3 {
   @media (min-width: 992px) {
     width: 970px;
   }
+}
+
+.page-title {
+  text-align: center;
+  margin: 40px 0 60px 0;
 }

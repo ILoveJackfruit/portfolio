@@ -26,9 +26,11 @@ const slices = page.data.body
 ---
 
 <RootLayout>
-  <article class="article">
+  <article>
     <h2>{page.data.title}</h2>
-    <SliceZone slices={slices} />
+    <div class="article-content">
+      <SliceZone slices={slices} />
+    </div>
   </article>
 </RootLayout>
 
