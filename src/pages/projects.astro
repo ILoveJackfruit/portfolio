@@ -61,12 +61,16 @@ const projects = await Promise.all(
     }
 
     .projects {
-      margin: -50px -10px;
+      margin: -20px -10px -10px -10px;
     }
 
     .project {
       max-width: 50%;
       padding: 20px 10px 10px 10px;
+
+      @media (max-width: 768px) {
+        max-width: 100%;
+      }
 
       a {
         position: relative;
@@ -92,8 +96,10 @@ const projects = await Promise.all(
         top: 0;
         transition: all 0.3s ease;
 
+        /* backdrop-filter: blur(5px); */
+        background-color: rgba(0, 0, 0, 0.85);
         backdrop-filter: blur(5px);
-        background-color: rgba(0, 0, 0, 0.6);
+
 
         padding: 1rem;
         color: #fff;
