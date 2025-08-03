@@ -19,8 +19,6 @@ const page = Astro.props
 const title = asText(page.data.title)
 const content = asHTML(page.data.content, null, {
   image(payload) {
-    console.log(payload)
-
     const imgTag = `
       <img
         src="${payload.node.url}"
