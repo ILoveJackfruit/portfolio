@@ -1,4 +1,5 @@
 import * as prismic from '@prismicio/client'
+import { asHTML } from '@prismicio/helpers'
 
 const entrypoint = 'https://johanna.cdn.prismic.io/api/v2'
 
@@ -27,3 +28,34 @@ const routes = [
 export const prismicClient = prismic.createClient(entrypoint, {
   routes,
 })
+
+/**
+ * Converts a Prismic Rich Text field into an HTML string with custom rendering for images.
+ */
+export function asRichTextHTML(content: prismic.RichTextField) {
+  return asHTML(content, null, {
+    image(payload) {
+      const imgTag = `
+      <img
+        src="${payload.node.url}"
+        alt="${payload.node.alt || ''}"
+        width="${payload.node.dimensions.width || 800}"
+        height="${payload.node.dimensions?.height || 600}"
+        loading="lazy"
+      />`
+
+      let output = imgTag
+
+      output = `
+      <a data-gallery-item
+        data-pswp-width="${payload.node.dimensions.width || 800}"
+        data-pswp-height="${payload.node.dimensions?.height || 600}"
+        href="${payload.node.linkTo?.url ?? '#'}"
+      >
+        ${imgTag}
+      </a>`
+
+      return `<p>${output}</p>`
+    },
+  })
+}

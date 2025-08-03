@@ -34,10 +34,9 @@ const gridTitle = slice.primary.section_title
       const title = item.title || fullImage.alt || ''
 
       return (
-        <div class="grid-item">
+        <div class="grid-item" data-gallery-item>
           <a
             href={fullImage.url}
-            data-gallery-item
             data-pswp-width={fullImage.dimensions?.width || 800}
             data-pswp-height={fullImage.dimensions?.height || 600}
           >
@@ -78,6 +77,10 @@ const gridTitle = slice.primary.section_title
     display: block;
     outline: none;
     text-decoration: none;
+  }
+
+  figure {
+    margin: 0;
   }
 
   figcaption {

@@ -1,6 +1,7 @@
 ---
-import { asHTML } from '@prismicio/helpers'
 import type { ProjectDocumentDataBodyRichTextSlice } from '../../types.generated'
+import Text from '../Text.astro'
+import { asRichTextHTML } from '../../modules/prismic'
 
 type Props = {
   slice: ProjectDocumentDataBodyRichTextSlice
@@ -9,6 +10,4 @@ type Props = {
 const { slice } = Astro.props
 ---
 
-<div class="rich-text">
-  {slice.primary.content && <div set:html={asHTML(slice.primary.content)} />}
-</div>
+<Text set:html={asRichTextHTML(slice.primary.content)} />
