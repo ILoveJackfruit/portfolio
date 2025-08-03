@@ -51,6 +51,7 @@ const gridTitle = slice.primary.section_title
                 height={gridImage.dimensions?.height || 600}
                 title={title}
                 loading="lazy"
+                fetchpriority="high"
               />
             </figure>
             {(item.title || item.description) && (
