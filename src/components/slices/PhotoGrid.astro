@@ -13,33 +13,43 @@ type Props = {
 }
 
 const { slice } = Astro.props
+
+const gridItems = slice.items
+const gridTitle = slice.primary.section_title
 ---
 
-{slice.primary.section_title && <h2>{slice.primary.section_title}</h2>}
+{gridTitle && <h2>{gridTitle}</h2>}
 
 <section class="grid" data-gallery>
   <div class="grid-sizer"></div>
+  <div class="gutter-sizer"></div>
   {
-    slice.items.map((item) => {
+    gridItems.map((item) => {
       if (!item.image || !item.image.url) {
         return null
       }
 
+      const fullImage = item.image
+      const gridImage = item.image.grid
+
+      const alt = gridImage?.alt || fullImage.alt || ''
+      const title = item.title || fullImage.alt || ''
+
       return (
         <div class="grid-item">
           <a
-            href={item.image.url}
+            href={fullImage.url}
             data-gallery-item
-            data-pswp-width={item.image.dimensions?.width || 800}
-            data-pswp-height={item.image.dimensions?.height || 600}
+            data-pswp-width={fullImage.dimensions?.width || 800}
+            data-pswp-height={fullImage.dimensions?.height || 600}
           >
             <figure>
               <Image
-                src={item.image.url}
-                alt={item.image.alt || ''}
-                width={item.image.dimensions?.width || 800}
-                height={item.image.dimensions?.height || 600}
-                title={item.title || item.image.alt || ''}
+                src={gridImage.url}
+                alt={alt}
+                width={gridImage.dimensions?.width || 800}
+                height={gridImage.dimensions?.height || 600}
+                title={title}
                 loading="lazy"
               />
             </figure>
@@ -88,16 +98,11 @@ const { slice } = Astro.props
   }
 
   .grid {
-    @media (min-width: 768px) {
-      margin-left: -30px;
-      margin-right: -30px;
-    }
   }
 
   .grid-item {
     position: relative;
     float: left;
-    padding: 0;
     margin-bottom: 30px;
 
     p,
@@ -106,17 +111,19 @@ const { slice } = Astro.props
     }
 
     @media (min-width: 768px) {
-      padding: 0 30px 0 30px;
       margin-bottom: 60px;
     }
   }
 
+  .gutter-sizer {
+    width: 2%;
+  }
   .grid-sizer,
   .grid-item {
     width: 100%;
 
     @media (min-width: 768px) {
-      width: 50%;
+      width: 49%;
     }
   }
 </style>
@@ -129,8 +136,9 @@ const { slice } = Astro.props
     new Masonry(gallery, {
       itemSelector: '.grid-item',
       columnWidth: '.grid-sizer',
+      gutter: '.gutter-sizer',
       percentPosition: true,
-      horizontalOrder: true,
+      // horizontalOrder: true,
     })
   })
 </script>

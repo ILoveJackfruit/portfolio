@@ -88,7 +88,7 @@ export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 	 * - **API ID Path**: homepage.body[].photo_grid.items.image
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	image: prismic.ImageField<never>;
+	image: prismic.ImageField<"grid">;
 	
 	/**
 	 * Caption field in *page_home → Slice zone → PhotoGrid → Items*
@@ -210,7 +210,7 @@ export interface ProjectDocumentDataBodyPhotoGridSliceItem {
 	 * - **API ID Path**: project.body[].photo_grid.items.image
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	image: prismic.ImageField<never>;
+	image: prismic.ImageField<"grid">;
 	
 	/**
 	 * Caption field in *Project → Slice zone → PhotoGrid → Items*
