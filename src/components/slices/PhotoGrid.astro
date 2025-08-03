@@ -53,15 +53,15 @@ const gridTitle = slice.primary.section_title
                 fetchpriority="high"
               />
             </figure>
-            {(item.title || item.description) && (
-              <figcaption data-pswp-caption>
-                <div class="image-title">{item.title}</div>
-                {item.description && (
-                  <div class="image-description">{item.description}</div>
-                )}
-              </figcaption>
-            )}
           </a>
+          {(item.title || item.description) && (
+            <figcaption data-pswp-caption>
+              <div class="image-title">{item.title}</div>
+              {item.description && (
+                <div class="image-description">{item.description}</div>
+              )}
+            </figcaption>
+          )}
         </div>
       )
     })
@@ -120,6 +120,7 @@ const gridTitle = slice.primary.section_title
   .gutter-sizer {
     width: 2%;
   }
+
   .grid-sizer,
   .grid-item {
     width: 100%;
