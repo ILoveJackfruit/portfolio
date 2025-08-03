@@ -123,6 +123,7 @@ const projects = await Promise.all(
         right: 0;
         top: 0;
         transition: all 0.3s ease;
+        text-wrap: pretty;
 
         /* backdrop-filter: blur(5px); */
         background-color: rgba(20, 20, 20, 0.8);
@@ -130,6 +131,8 @@ const projects = await Promise.all(
 
         padding: 1rem;
         color: #fff;
+
+        font-size: clamp(1rem, calc(0.7rem + 2vw), 1.5rem);
       }
     }
   </style>
