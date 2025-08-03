@@ -26,11 +26,6 @@ const { title, description } = Astro.props
     </div>
 
     <script>
-      // Add “loaded” class once the document has completely loaded.
-      addEventListener('load', () =>
-        document.documentElement.classList.add('loaded')
-      )
-
       // Prevents right-click and drag on images to protect them.
       document.addEventListener('contextmenu', function (event) {
         const target = event.target as HTMLElement
@@ -48,16 +43,36 @@ const { title, description } = Astro.props
       import PhotoSwipeLightbox from 'photoswipe/lightbox'
       import PhotoSwipeDynamicCaption from 'photoswipe-dynamic-caption-plugin'
 
+      /**
+       * We use:
+       * - data-gallery to mark the gallery container
+       * - data-gallery-anchor on the <a> elements to trigger the lightbox
+       * - data-gallery-item on the element wrapping the image and its possible caption
+       *
+       * This allows us to provide captions dynamically based on the content of the gallery item.
+       */
       const lightbox = new PhotoSwipeLightbox({
         gallery: '[data-gallery]',
-        children: '[data-gallery-item]',
+        children: '[data-gallery-anchor]',
         pswpModule: () => import('photoswipe'),
         showHideAnimationType: 'zoom',
       })
 
       new PhotoSwipeDynamicCaption(lightbox, {
         type: 'auto',
-        captionContent: '[data-pswp-caption]',
+        captionContent(slide: {
+          data: { alt: string | undefined; element: HTMLElement }
+        }) {
+          // Finds the closest element with data-gallery-item to get the caption.
+          // This allows us to use the caption from the gallery item if it exists.
+          const galleryItem = slide.data.element.hasAttribute(
+            'data-gallery-item'
+          )
+            ? slide.data.element
+            : slide.data.element.closest('[data-gallery-item]')
+
+          return galleryItem?.querySelector('[data-pswp-caption]')?.innerHTML
+        },
       })
 
       lightbox.init()

@@ -34,24 +34,23 @@ const gridTitle = slice.primary.section_title
       const title = item.title || fullImage.alt || ''
 
       return (
-        <div class="grid-item" data-gallery-item>
+        <figure class="grid-item" data-gallery-item>
           <a
             href={fullImage.url}
+            data-gallery-anchor
             data-pswp-width={fullImage.dimensions?.width || 800}
             data-pswp-height={fullImage.dimensions?.height || 600}
           >
-            <figure>
-              <img
-                src={gridImage.url}
-                alt={alt}
-                width={gridImage.dimensions?.width || 800}
-                height={gridImage.dimensions?.height || 600}
-                title={title}
-                decoding="auto"
-                loading="lazy"
-                fetchpriority="high"
-              />
-            </figure>
+            <img
+              src={gridImage.url}
+              alt={alt}
+              width={gridImage.dimensions?.width || 800}
+              height={gridImage.dimensions?.height || 600}
+              title={title}
+              decoding="auto"
+              loading="lazy"
+              fetchpriority="high"
+            />
           </a>
           {(item.title || item.description) && (
             <figcaption data-pswp-caption>
@@ -61,7 +60,7 @@ const gridTitle = slice.primary.section_title
               )}
             </figcaption>
           )}
-        </div>
+        </figure>
       )
     })
   }

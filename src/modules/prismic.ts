@@ -35,9 +35,10 @@ export const prismicClient = prismic.createClient(entrypoint, {
 export function asRichTextHTML(content: prismic.RichTextField) {
   return asHTML(content, null, {
     image(payload) {
+      const imgUrl = payload.node.url
       const imgTag = `
       <img
-        src="${payload.node.url}"
+        src="${imgUrl}"
         alt="${payload.node.alt || ''}"
         width="${payload.node.dimensions.width || 800}"
         height="${payload.node.dimensions?.height || 600}"
@@ -47,10 +48,11 @@ export function asRichTextHTML(content: prismic.RichTextField) {
       let output = imgTag
 
       output = `
-      <a data-gallery-item
+      <a
+        data-gallery-anchor
         data-pswp-width="${payload.node.dimensions.width || 800}"
         data-pswp-height="${payload.node.dimensions?.height || 600}"
-        href="${payload.node.linkTo?.url ?? '#'}"
+        href="${payload.node.linkTo?.url ?? imgUrl}"
       >
         ${imgTag}
       </a>`
