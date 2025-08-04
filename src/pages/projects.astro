@@ -24,13 +24,14 @@ const projects = await Promise.all(
   <article class="container">
     <div class="projects">
       {
-        [...projects, ...projects, ...projects].map((item, i) => (
-          <div class="project">
+        projects.map((item, i) => (
+          <div class="project" data-index={i}>
             {item.thumbnail && item.thumbnail.url && (
               <div class="thumbnail">
                 <a href={item.href}>
                   <img
                     src={item.thumbnail.url}
+                    srcset={`${item.thumbnail.url} 1x, ${item.thumbnail.retina.url} 2x`}
                     alt={item.thumbnail.alt || ''}
                     width={item.thumbnail.dimensions?.width || 800}
                     height={item.thumbnail.dimensions?.height || 600}
@@ -48,19 +49,20 @@ const projects = await Promise.all(
 
   <style>
     .container {
-      margin-top: 40px;
+      margin-top: 2.2rem;
       max-width: 1720px;
     }
 
     .projects {
       position: relative;
-      margin: 0 0 -10px 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2%;
+      margin: 0 0 2rem 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(auto-fill, minmax(450px, 1fr));
+      gap: 2rem;
 
       @media (min-width: 768px) {
-        margin-top: 10%;
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -70,14 +72,30 @@ const projects = await Promise.all(
 
       @media (min-width: 768px) {
         margin: 0 auto 0 auto;
-        width: 49%;
-
-        &:nth-child(odd) {
-          margin-top: -10%;
-        }
 
         &:nth-child(even) {
-          margin-top: 10%;
+          margin-top: 15%;
+        }
+
+        &:first-child {
+          margin-right: -2%;
+        }
+
+        &:nth-child(2n) {
+          margin-left: -2%;
+        }
+
+        &:nth-child(3n) {
+          margin-left: -2%;
+        }
+
+        &:nth-child(4n) {
+          margin-left: 0;
+          margin-right: -2%;
+        }
+
+        &:nth-child(5n) {
+          margin-left: -3%;
         }
       }
 
