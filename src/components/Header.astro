@@ -63,7 +63,6 @@ const isCurrentPage = (href: string) => {
     a {
       text-decoration: none;
     }
-
   }
 
   nav {
@@ -73,11 +72,15 @@ const isCurrentPage = (href: string) => {
       padding: 0;
       list-style: none;
       display: flex;
+      flex-wrap: wrap;
       gap: 1rem;
+
+      @media (max-width: 400px) {
+        gap: 0.5rem;
+      }
     }
 
     a {
-      padding: 10px 5px;
       display: inline-block;
 
       &[aria-current] {

@@ -23,7 +23,6 @@ const projects = await Promise.all(
 <BaseLayout>
   <article class="container">
     <div class="projects">
-      <div class="gutter"></div>
       {
         [...projects, ...projects, ...projects].map((item, i) => (
           <div class="project">
@@ -49,20 +48,20 @@ const projects = await Promise.all(
 
   <style>
     .container {
-      max-width: 1400px;
+      margin-top: 40px;
+      max-width: 1720px;
     }
 
     .projects {
       position: relative;
-      margin: 10% 0 -10px 0;
+      margin: 0 0 -10px 0;
       display: flex;
       flex-wrap: wrap;
       gap: 2%;
-    }
 
-    .gutter {
-      position: absolute;
-      width: 2%;
+      @media (min-width: 768px) {
+        margin-top: 10%;
+      }
     }
 
     .project {
@@ -74,31 +73,31 @@ const projects = await Promise.all(
         width: 49%;
 
         &:nth-child(odd) {
-          margin-top: 10%;
+          margin-top: -10%;
         }
 
         &:nth-child(even) {
-          margin-top: -10%;
+          margin-top: 10%;
         }
       }
 
       .thumbnail {
+        max-width: 100%;
         width: fit-content;
-        position: relative;
         overflow: hidden;
         margin: 0 auto;
+        position: relative;
 
-        a {
-          display: block;
-          width: fit-content;
-          margin: 0 auto;
+        @media (min-width: 769px) {
+          width: min(100%, 30vw);
+          max-width: fit-content;
         }
 
         p {
           visibility: hidden;
           opacity: 0;
 
-          a:hover & {
+          .thumbnail:hover & {
             visibility: visible;
             opacity: 1;
           }
@@ -120,26 +119,18 @@ const projects = await Promise.all(
         right: 0;
         top: 0;
         transition: all 0.3s ease;
-        padding: 1.9rem 2.4rem;
+        padding: 1.6rem;
 
         background-color: rgba(255, 255, 255, 0.8);
 
         color: #000;
         text-wrap: pretty;
-        font-size: clamp(1rem, calc(0.7rem + 2vw), 1.5rem);
+        font-size: clamp(1.2rem, calc(0.2rem + 2vw), 1.8rem);
+
+        @media (min-width: 1200px) {
+          padding: 2.4rem;
+        }
       }
     }
   </style>
 </BaseLayout>
-
-<script>
-  // import Masonry from 'masonry-layout'
-
-  // new Masonry('.projects', {
-  //   itemSelector: '.project',
-  //   columnWidth: '.project',
-  //   gutter: '.gutter',
-  //   percentPosition: true,
-  //   horizontalOrder: true,
-  // })
-</script>
