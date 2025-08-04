@@ -88,7 +88,7 @@ export interface HomepageDocumentDataBodyPhotoGridSliceItem {
 	 * - **API ID Path**: homepage.body[].photo_grid.items.image
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	image: prismic.ImageField<"grid">;
+	image: prismic.ImageField<"grid-1x" | "grid-2x">;
 	
 	/**
 	 * Caption field in *page_home → Slice zone → PhotoGrid → Items*
@@ -210,7 +210,7 @@ export interface ProjectDocumentDataBodyPhotoGridSliceItem {
 	 * - **API ID Path**: project.body[].photo_grid.items.image
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	image: prismic.ImageField<"grid">;
+	image: prismic.ImageField<"grid-1x" | "grid-2x">;
 	
 	/**
 	 * Caption field in *Project → Slice zone → PhotoGrid → Items*
@@ -284,18 +284,7 @@ interface ProjectDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	thumbnail: prismic.ImageField<never>;
-	
-	/**
-	 * Excerpt field in *Project*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: project.excerpt
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	excerpt: prismic.RichTextField;
+	thumbnail: prismic.ImageField<"retina">;
 	
 	/**
 	 * Slice zone field in *Project*

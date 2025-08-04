@@ -28,9 +28,10 @@ const gridTitle = slice.primary.section_title
       }
 
       const fullImage = item.image
-      const gridImage = item.image.grid
+      const gridImage1x = item.image['grid-1x']
+      const gridImage2x = item.image['grid-2x']
 
-      const alt = gridImage?.alt || fullImage.alt || ''
+      const alt = fullImage.alt || ''
       const title = item.title || fullImage.alt || ''
 
       return (
@@ -42,10 +43,11 @@ const gridTitle = slice.primary.section_title
             data-pswp-height={fullImage.dimensions?.height || 600}
           >
             <img
-              src={gridImage.url}
+              src={gridImage1x?.url}
+              srcset={`${gridImage1x?.url} 1x, ${gridImage2x?.url} 2x`}
               alt={alt}
-              width={gridImage.dimensions?.width || 800}
-              height={gridImage.dimensions?.height || 600}
+              width={gridImage1x?.dimensions?.width || 800}
+              height={gridImage1x?.dimensions?.height || 600}
               title={title}
               decoding="auto"
               loading="lazy"
