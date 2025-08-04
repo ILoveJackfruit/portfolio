@@ -184,6 +184,90 @@ interface PageDocumentData {
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
 /**
+ * Primary content in *page_portraits → Slice zone → PhotoGrid → Primary*
+ */
+export interface PagePortraitsDocumentDataBodyPhotoGridSlicePrimary {
+	/**
+	 * Section Title field in *page_portraits → Slice zone → PhotoGrid → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_portraits.body[].photo_grid.primary.section_title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	section_title: prismic.KeyTextField;
+}
+
+/**
+ * Item content in *page_portraits → Slice zone → PhotoGrid → Items*
+ */
+export interface PagePortraitsDocumentDataBodyPhotoGridSliceItem {
+	/**
+	 * image field in *page_portraits → Slice zone → PhotoGrid → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_portraits.body[].photo_grid.items.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<"grid-1x" | "grid-2x">;
+	
+	/**
+	 * Caption field in *page_portraits → Slice zone → PhotoGrid → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_portraits.body[].photo_grid.items.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * description field in *page_portraits → Slice zone → PhotoGrid → Items*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_portraits.body[].photo_grid.items.description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+}
+
+/**
+ * Slice for *page_portraits → Slice zone*
+ */
+export type PagePortraitsDocumentDataBodyPhotoGridSlice = prismic.Slice<"photo_grid", Simplify<PagePortraitsDocumentDataBodyPhotoGridSlicePrimary>, Simplify<PagePortraitsDocumentDataBodyPhotoGridSliceItem>>
+
+type PagePortraitsDocumentDataBodySlice = PagePortraitsDocumentDataBodyPhotoGridSlice
+
+/**
+ * Content for page_portraits documents
+ */
+interface PagePortraitsDocumentData {
+	/**
+	 * Slice zone field in *page_portraits*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_portraits.body[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	body: prismic.SliceZone<PagePortraitsDocumentDataBodySlice>;
+}
+
+/**
+ * page_portraits document from Prismic
+ *
+ * - **API ID**: `page_portraits`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type PagePortraitsDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PagePortraitsDocumentData>, "page_portraits", Lang>;
+
+/**
  * Primary content in *Project → Slice zone → PhotoGrid → Primary*
  */
 export interface ProjectDocumentDataBodyPhotoGridSlicePrimary {
@@ -362,7 +446,7 @@ interface ProjectsPageDocumentData {
  */
 export type ProjectsPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ProjectsPageDocumentData>, "projects_page", Lang>;
 
-export type AllDocumentTypes = ContactDocument | HomepageDocument | PageDocument | ProjectDocument | ProjectsPageDocument;
+export type AllDocumentTypes = ContactDocument | HomepageDocument | PageDocument | PagePortraitsDocument | ProjectDocument | ProjectsPageDocument;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -388,6 +472,11 @@ declare module "@prismicio/client" {
 			HomepageDocumentDataBodySlice,
 			PageDocument,
 			PageDocumentData,
+			PagePortraitsDocument,
+			PagePortraitsDocumentData,
+			PagePortraitsDocumentDataBodyPhotoGridSlicePrimary,
+			PagePortraitsDocumentDataBodyPhotoGridSliceItem,
+			PagePortraitsDocumentDataBodySlice,
 			ProjectDocument,
 			ProjectDocumentData,
 			ProjectDocumentDataBodyPhotoGridSlicePrimary,
