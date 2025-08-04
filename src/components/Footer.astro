@@ -7,6 +7,7 @@ const currentYear = new Date().getFullYear()
 ---
 
 <footer class:list={Astro.props.class}>
+  <hr />
   <div class="site-name">Johanna Maria Dietz</div>
   <div class="columns">
     <div class="info">
@@ -27,7 +28,7 @@ const currentYear = new Date().getFullYear()
       </div>
     </div>
     <div class="copyright">
-      © 2024 Johanna Maria Dietz
+      © {currentYear} Johanna Maria Dietz
       <br />
       <a href="/impressum" title="Impressum">Impressum</a>
     </div>
@@ -36,8 +37,15 @@ const currentYear = new Date().getFullYear()
 
 <style>
   footer {
-    margin-top: 20px;
-    margin-bottom: 40px;
+    padding-bottom: 40px;
+  }
+
+  hr {
+    width: 50px;
+    height: 1px;
+    border: none;
+    border-top: 1px solid black;
+    margin: 40px auto 40px;
   }
 
   .site-name {

@@ -18,7 +18,7 @@ const gridTitle = slice.primary.section_title
 
 {gridTitle && <h2>{gridTitle}</h2>}
 
-<section class="grid" data-gallery>
+<div class="photo-grid" data-gallery>
   <div class="grid-sizer"></div>
   <div class="gutter-sizer"></div>
   {
@@ -64,7 +64,7 @@ const gridTitle = slice.primary.section_title
       )
     })
   }
-</section>
+</div>
 
 <style>
   h2 {
@@ -85,7 +85,6 @@ const gridTitle = slice.primary.section_title
   figcaption {
     padding: 10px 5px 0 5px;
     font-size: 0.9rem;
-    color: var(--color-text-secondary);
   }
 
   .image-title {
@@ -95,32 +94,34 @@ const gridTitle = slice.primary.section_title
 
   .image-description {
     font-size: 0.9rem;
-    color: var(--color-text-secondary);
     margin-top: 10px;
   }
 
-  .grid {
+  .photo-grid {
+    --item-margin: 30px;
+    --item-gutter: 2%;
     display: flex;
     flex-wrap: wrap;
-    gap: 2%;
+    gap: var(--item-gutter);
+    margin-bottom: calc(-1 * var(--item-margin));
+
+    @media (min-width: 768px) {
+      --item-margin: 60px;
+    }
   }
 
   .grid-item {
     position: relative;
-    margin-bottom: 30px;
+    margin-bottom: calc(var(--item-margin));
 
     p,
     h3 {
       margin: 10px 5px 0;
     }
-
-    @media (min-width: 768px) {
-      margin-bottom: 60px;
-    }
   }
 
   .gutter-sizer {
-    width: 2%;
+    width: var(--item-gutter);
   }
 
   .grid-sizer,

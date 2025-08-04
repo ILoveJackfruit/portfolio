@@ -14,14 +14,26 @@ const { slices } = Astro.props
 
 {
   slices.map((slice) => {
+    let sliceComponent: () => any = () => '[invalid-slice]'
+
     if (slice.slice_type === 'photo_grid') {
-      return <PhotoGrid slice={slice} />
+      sliceComponent = <PhotoGrid slice={slice} />
     }
 
     if (slice.slice_type === 'rich_text') {
-      return <RichText slice={slice} />
+      sliceComponent = <RichText slice={slice} />
     }
 
-    return null
+    return (
+      <section class="slice" data-slice-type={slice.slice_type}>
+        {sliceComponent}
+      </section>
+    )
   })
 }
+
+<style>
+  .slice:not(:last-child) {
+    margin-bottom: 2rem;
+  }
+</style>
