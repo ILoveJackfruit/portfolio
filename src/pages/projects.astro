@@ -1,6 +1,5 @@
 ---
 // import SliceZone from '../components/SliceZone.astro'
-import { asHTML, asText } from '@prismicio/helpers'
 import BaseLayout from '../layouts/RootLayout.astro'
 import { prismicClient } from '../modules/prismic'
 import type { ProjectDocument } from '#types/cms'
@@ -16,26 +15,18 @@ const projects = await Promise.all(
       href: `/projects/${projectData.slugs}`,
       title: projectData.data.title,
       thumbnail: projectData.data.thumbnail,
-      excerpt: asText(projectData.data.excerpt),
     }
   })
 )
-// give me some lorem ipsum in the middle:
-// lorem: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
 ---
 
 <BaseLayout>
-  <article>
-    <h2 class="page-title">projects</h2>
+  <article class="container">
     <div class="projects">
       <div class="gutter"></div>
       {
-        projects.map((item) => (
+        [...projects, ...projects, ...projects].map((item, i) => (
           <div class="project">
-            <h3>
-              <a href={item.href}>{item.title}</a>
-            </h3>
-
             {item.thumbnail && item.thumbnail.url && (
               <div class="thumbnail">
                 <a href={item.href}>
@@ -46,7 +37,7 @@ const projects = await Promise.all(
                     height={item.thumbnail.dimensions?.height || 600}
                     loading="lazy"
                   />
-                  <p>{item.excerpt}</p>
+                  <p>{item.title}</p>
                 </a>
               </div>
             )}
@@ -57,9 +48,13 @@ const projects = await Promise.all(
   </article>
 
   <style>
+    .container {
+      max-width: 1400px;
+    }
+
     .projects {
       position: relative;
-      margin: -20px 0 -10px 0;
+      margin: 10% 0 -10px 0;
       display: flex;
       flex-wrap: wrap;
       gap: 2%;
@@ -71,11 +66,20 @@ const projects = await Promise.all(
     }
 
     .project {
-      width: 49%;
-      margin: 20px auto 10px auto;
+      width: 100%;
+      margin: 0 auto 2rem auto;
 
-      @media (max-width: 768px) {
-        width: 100%;
+      @media (min-width: 768px) {
+        margin: 0 auto 0 auto;
+        width: 49%;
+
+        &:nth-child(odd) {
+          margin-top: 10%;
+        }
+
+        &:nth-child(even) {
+          margin-top: -10%;
+        }
       }
 
       .thumbnail {
@@ -83,13 +87,6 @@ const projects = await Promise.all(
         position: relative;
         overflow: hidden;
         margin: 0 auto;
-
-        img {
-          transition: transform 0.3s ease;
-          a:hover & {
-            transform: scale(1.01) rotate(0.2deg);
-          }
-        }
 
         a {
           display: block;
@@ -123,15 +120,12 @@ const projects = await Promise.all(
         right: 0;
         top: 0;
         transition: all 0.3s ease;
+        padding: 1.9rem 2.4rem;
+
+        background-color: rgba(255, 255, 255, 0.8);
+
+        color: #000;
         text-wrap: pretty;
-
-        /* backdrop-filter: blur(5px); */
-        background-color: rgba(20, 20, 20, 0.8);
-        backdrop-filter: blur(5px);
-
-        padding: 1rem;
-        color: #fff;
-
         font-size: clamp(1rem, calc(0.7rem + 2vw), 1.5rem);
       }
     }
@@ -139,13 +133,13 @@ const projects = await Promise.all(
 </BaseLayout>
 
 <script>
-  import Masonry from 'masonry-layout'
+  // import Masonry from 'masonry-layout'
 
-  new Masonry('.projects', {
-    itemSelector: '.project',
-    columnWidth: '.project',
-    gutter: '.gutter',
-    percentPosition: true,
-    horizontalOrder: true,
-  })
+  // new Masonry('.projects', {
+  //   itemSelector: '.project',
+  //   columnWidth: '.project',
+  //   gutter: '.gutter',
+  //   percentPosition: true,
+  //   horizontalOrder: true,
+  // })
 </script>

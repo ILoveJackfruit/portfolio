@@ -35,8 +35,7 @@ a {
   }
 
   &:focus {
-    outline: 2px solid #000;
-    outline-offset: 2px;
+    outline: none;
   }
 }
 
@@ -63,11 +62,11 @@ h3 {
   width: 100%;
 
   @media (min-width: 768px) {
-    width: 750px;
+    max-width: 750px;
   }
 
   @media (min-width: 992px) {
-    width: 970px;
+    max-width: 970px;
   }
 }
 

@@ -21,7 +21,7 @@ const content = asRichTextHTML(page.data.content)
 ---
 
 <BaseLayout>
-  <article data-gallery>
+  <article data-gallery class="container">
     <h2 class="page-title" set:html={title} />
     <RichTextContent set:html={content} />
   </article>

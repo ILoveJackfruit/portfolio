@@ -3,12 +3,17 @@
  * Component to render text content with custom styles.
  */
 ---
+
 <div class="text">
   <slot />
 </div>
 
 <style>
   .text {
+    a {
+      text-decoration: underline;
+    }
+
     h1,
     h2,
     h3,

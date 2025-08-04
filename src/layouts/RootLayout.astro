@@ -19,9 +19,9 @@ const { title, description } = Astro.props
   <body>
     <div class="layout">
       <Header class="container" />
-      <div class="container">
+      <main>
         <slot />
-      </div>
+      </main>
       <Footer class="container" />
     </div>
 
@@ -86,5 +86,11 @@ const { title, description } = Astro.props
     grid-template-rows: auto 1fr auto;
     min-height: 100dvh;
     min-height: 100vh;
+  }
+
+  main {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
   }
 </style>
