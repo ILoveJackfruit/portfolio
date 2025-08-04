@@ -61,3 +61,9 @@ export function asRichTextHTML(content: prismic.RichTextField) {
     },
   })
 }
+
+export function photoUrl(urlPath: string) {
+  const url = new URL(urlPath)
+  url.searchParams.delete('auto')
+  return url.toString()
+}

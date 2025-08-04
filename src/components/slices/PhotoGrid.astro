@@ -3,6 +3,7 @@ import type {
   HomepageDocumentDataBodyPhotoGridSlice,
   ProjectDocumentDataBodyPhotoGridSlice,
 } from '#types/cms'
+import { photoUrl } from '../../modules/prismic'
 
 type Props = {
   slice:
@@ -43,8 +44,8 @@ const gridTitle = slice.primary.section_title
             data-pswp-height={fullImage.dimensions?.height || 600}
           >
             <img
-              src={fullImage?.url}
-              // srcset={`${gridImage1x?.url} 1x, ${gridImage2x?.url} 2x`}
+              src={photoUrl(fullImage.url)}
+              srcset={`${photoUrl(gridImage1x.url)} 1x, ${photoUrl(gridImage2x.url)} 2x`}
               alt={alt}
               width={gridImage1x?.dimensions?.width || 800}
               height={gridImage1x?.dimensions?.height || 600}
