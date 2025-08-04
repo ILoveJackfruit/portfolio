@@ -2,8 +2,13 @@
   navigation: auto;
 }
 
+html,
 body {
-  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  font-size: 18px;
+}
+
+body {
   background-color: #fff;
   color: #000;
   font-family: 'DM Sans', sans-serif;
@@ -36,17 +41,17 @@ a {
 }
 
 h1 {
-  font-size: 28px;
+  font-size: 1.66rem;
   font-weight: bold;
 }
 
 h2 {
-  font-size: 22px;
+  font-size: 1.44rem;
   font-weight: bold;
 }
 
 h3 {
-  font-size: 18px;
+  font-size: 1.22rem;
   font-weight: bold;
 }
 

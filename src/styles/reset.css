@@ -17,20 +17,15 @@
   }
 }
 
+/* 4. Set a default height for the html and body elements */
 html,
 body {
   min-height: 100%;
-  overflow-x: hidden;
-  font-size: 16px;
 }
 
+/* 5. Improve text rendering  */
 body {
-  /* 4. Add accessible line-height */
-  line-height: 1.5;
-  /* 5. Improve text rendering */
   -webkit-font-smoothing: antialiased;
-  min-height: 100dvh;
-  min-height: 100vh;
 }
 
 /* 6. Improve media defaults */
