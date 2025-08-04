@@ -12,7 +12,7 @@ const projects = await Promise.all(
       item.project.id
     )
     return {
-      href: `/projects/${projectData.slugs}`,
+      href: `/projects/${projectData.uid}`,
       title: projectData.data.title,
       thumbnail: projectData.data.thumbnail,
     }
