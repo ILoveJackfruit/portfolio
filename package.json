@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "prismic-types": "prismic-ts-codegen",
-    "dev": "npm run prismic-types && astro dev",
+    "dev": "npm run prismic-types && astro dev --host",
     "build": "astro build",
     "preview": "astro preview"
   },
