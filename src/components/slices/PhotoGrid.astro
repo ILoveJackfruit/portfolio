@@ -3,7 +3,7 @@ import type {
   HomepageDocumentDataBodyPhotoGridSlice,
   ProjectDocumentDataBodyPhotoGridSlice,
 } from '#types/cms'
-import { photoUrl } from '../../modules/prismic'
+import { fullPhotoUrl, thumbnailPhotoUrl } from '../../modules/prismic'
 
 type Props = {
   slice:
@@ -40,14 +40,14 @@ const gridTitle = slice.primary.section_title
           <div class="grid-item">
             <figure data-gallery-item>
               <a
-                href={fullImage.url}
+                href={fullPhotoUrl(fullImage.url)}
                 data-gallery-anchor
                 data-pswp-width={fullImage.dimensions?.width || 800}
                 data-pswp-height={fullImage.dimensions?.height || 600}
               >
                 <img
-                  src={photoUrl(fullImage.url)}
-                  srcset={`${photoUrl(gridImage1x.url)} 1x, ${photoUrl(gridImage2x.url)} 2x`}
+                  src={thumbnailPhotoUrl(gridImage2x.url)}
+                  srcset={`${thumbnailPhotoUrl(gridImage1x.url)} 1x, ${thumbnailPhotoUrl(gridImage2x.url)} 2x`}
                   alt={alt}
                   width={gridImage1x?.dimensions?.width || 800}
                   height={gridImage1x?.dimensions?.height || 600}
@@ -108,20 +108,24 @@ const gridTitle = slice.primary.section_title
   }
 
   .photo-grid {
+    --grid-padding-x: 1rem;
     --item-gutter: 4%;
     --item-cols: 2;
-    --item-width: calc((100% - var(--item-gutter)) / var(--item-cols));
+    --item-width: calc((100% - var(--grid-padding-x) * 2));
 
-    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: var(--item-gutter);
 
+    padding: 0 var(--grid-padding-x);
     margin-left: auto;
     margin-right: auto;
 
     @media (min-width: 768px) {
+      ---grid-padding-x: 0;
+      --item-width: calc((100% - var(--item-gutter)) / var(--item-cols));
       --item-gutter: 4%;
+      padding: 0;
       max-width: 90dvw;
     }
 
@@ -155,10 +159,7 @@ const gridTitle = slice.primary.section_title
 
   .grid-sizer,
   .grid-item {
-    width: 100%;
-    @media (min-width: 768px) {
-      width: var(--item-width);
-    }
+    width: var(--item-width);
 
     img {
       margin: 0 auto;

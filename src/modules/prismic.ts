@@ -62,8 +62,27 @@ export function asRichTextHTML(content: prismic.RichTextField) {
   })
 }
 
-export function photoUrl(urlPath: string) {
+/**
+ * Removes the "auto" parameter from a Prismic photo URL to prevent automatic compression.
+ *
+ * @see https://prismic.io/docs/fields/image
+ * @see https://docs.imgix.com/en-US/apis/rendering/automatic
+ */
+export function fullPhotoUrl(urlPath: string) {
   const url = new URL(urlPath)
   url.searchParams.delete('auto')
+  return url.toString()
+}
+
+/**
+ * Removes the "auto" parameter from a Prismic photo URL
+ *
+ * @note tried adding `auto=format&cs=origin` but it affects the colors slightly.
+ * No no for a photographer.
+ */
+export function thumbnailPhotoUrl(urlPath: string) {
+  const url = new URL(urlPath)
+  url.searchParams.delete('auto')
+
   return url.toString()
 }
