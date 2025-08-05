@@ -37,34 +37,36 @@ const gridTitle = slice.primary.section_title
         const title = item.title || fullImage.alt || ''
 
         return (
-          <figure class="grid-item" data-gallery-item>
-            <a
-              href={fullImage.url}
-              data-gallery-anchor
-              data-pswp-width={fullImage.dimensions?.width || 800}
-              data-pswp-height={fullImage.dimensions?.height || 600}
-            >
-              <img
-                src={photoUrl(fullImage.url)}
-                srcset={`${photoUrl(gridImage1x.url)} 1x, ${photoUrl(gridImage2x.url)} 2x`}
-                alt={alt}
-                width={gridImage1x?.dimensions?.width || 800}
-                height={gridImage1x?.dimensions?.height || 600}
-                title={title}
-                decoding="auto"
-                loading="lazy"
-                fetchpriority="high"
-              />
-            </a>
-            {(item.title || item.description) && (
-              <figcaption data-pswp-caption>
-                <div class="image-title">{item.title}</div>
-                {item.description && (
-                  <div class="image-description">{item.description}</div>
-                )}
-              </figcaption>
-            )}
-          </figure>
+          <div class="grid-item">
+            <figure data-gallery-item>
+              <a
+                href={fullImage.url}
+                data-gallery-anchor
+                data-pswp-width={fullImage.dimensions?.width || 800}
+                data-pswp-height={fullImage.dimensions?.height || 600}
+              >
+                <img
+                  src={photoUrl(fullImage.url)}
+                  srcset={`${photoUrl(gridImage1x.url)} 1x, ${photoUrl(gridImage2x.url)} 2x`}
+                  alt={alt}
+                  width={gridImage1x?.dimensions?.width || 800}
+                  height={gridImage1x?.dimensions?.height || 600}
+                  title={title}
+                  decoding="auto"
+                  loading="lazy"
+                  fetchpriority="high"
+                />
+              </a>
+              {(item.title || item.description) && (
+                <figcaption data-pswp-caption>
+                  <div class="image-title">{item.title}</div>
+                  {item.description && (
+                    <div class="image-description">{item.description}</div>
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          </div>
         )
       })
     }
@@ -78,31 +80,32 @@ const gridTitle = slice.primary.section_title
   }
 
   a {
-    display: inline-block;
     outline: none;
     text-decoration: none;
   }
 
   figure {
     margin: 0;
+    display: inline-block;
   }
 
   figcaption {
     padding: 10px 0 0;
     color: #737373;
+    text-align: left;
   }
 
   .image-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
   }
 
   .image-description {
-    font-size: 0.9rem;
+    font-size: 0.7rem;
     margin-top: 10px;
   }
 
   .photo-grid {
-    --item-gutter: 8%;
+    --item-gutter: 4%;
     --item-cols: 2;
     --item-width: calc((100% - var(--item-gutter)) / var(--item-cols));
 
@@ -120,14 +123,15 @@ const gridTitle = slice.primary.section_title
     }
 
     @media (min-width: 1400px) {
-      --item-gutter: 10%;
-      max-width: calc(100dvw * 0.45);
+      --item-gutter: 6%;
+      max-width: calc(100dvw * 0.65);
     }
   }
 
   .grid-item {
     position: relative;
     margin-bottom: var(--item-gutter);
+    text-align: center;
 
     p,
     h3 {

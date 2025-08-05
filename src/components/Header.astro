@@ -18,9 +18,9 @@ const isCurrentPage = (href: string) => {
 
 <header>
   <div class="header-container">
-    <h1 class="site-title">
+    <div class="site-title">
       <a href="/">Johanna Maria Dietz</a>
-    </h1>
+    </div>
     <nav>
       <ul>
         {
@@ -59,10 +59,9 @@ const isCurrentPage = (href: string) => {
     width: 100%;
     max-width: calc(var(--container-width) * 2.8);
     margin: 0 auto;
-    padding: 2.44rem 2.44rem 0;
+    padding: 2.22rem 2.22rem 6.66rem 2.22rem;
 
     @media (min-width: 768px) {
-      padding: 4.44rem 2.44rem 2.44rem;
 
       flex-direction: row;
       align-items: center;
@@ -71,9 +70,11 @@ const isCurrentPage = (href: string) => {
   }
 
   .site-title {
+    font-size: 1.4rem;
     flex-grow: 1;
     text-align: left;
     font-weight: 400;
+    font-style: italic;
 
     a {
       text-decoration: none;
