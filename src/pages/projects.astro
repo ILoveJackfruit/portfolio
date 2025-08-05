@@ -1,10 +1,7 @@
 ---
 // import SliceZone from '../components/SliceZone.astro'
 import BaseLayout from '../layouts/RootLayout.astro'
-import {
-  prismicClient,
-  thumbnailPhotoUrl,
-} from '../modules/prismic'
+import { prismicClient, thumbnailPhotoUrl } from '../modules/prismic'
 import type { ProjectDocument } from '#types/cms'
 
 const page = await prismicClient.getSingle('projects_page')
@@ -73,7 +70,17 @@ const projects = await Promise.all(
 
         position: fixed;
         top: 6.66rem;
-        right: 2.22rem;
+
+        {/**
+          * To align the projects nav with the header,
+          * we need to calculate the right position based on the header's padding,
+          * combined with any remaining space on the right side given the header's max width. Thanks, math.
+        */}
+        right: calc(
+          var(--header-padding-x) +
+            (100dvw - min(100dvw, var(--header-max-width))) / 2
+        );
+
         z-index: 1;
 
         text-align: right;

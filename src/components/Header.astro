@@ -58,9 +58,9 @@ const isCurrentPage = (href: string) => {
     flex-direction: column;
     justify-content: space-between;
     width: 100%;
-    max-width: calc(var(--container-width) * 2.8);
+    max-width: var(--header-max-width);
     margin: 0 auto;
-    padding: 2.22rem 2.22rem 2.22rem 2.22rem;
+    padding: 2.22rem var(--header-padding-x);
 
     @media (min-width: 768px) {
       flex-direction: row;

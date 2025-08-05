@@ -4,6 +4,16 @@
 
 :root {
   --container-width: 750px;
+  --header-max-width: calc(var(--container-width) * 1.9);
+  --header-padding-x: 2.22rem;
+
+  @media (min-width: 768px) {
+    --container-width: 750px;
+  }
+
+  @media (min-width: 992px) {
+    --container-width: 970px;
+  }
 }
 
 html,
@@ -60,14 +70,6 @@ h3 {
   margin-left: auto;
   width: 100%;
   max-width: var(--container-width);
-
-  @media (min-width: 768px) {
-    --container-width: 750px;
-  }
-
-  @media (min-width: 992px) {
-    --container-width: 970px;
-  }
 }
 
 .page-title {
