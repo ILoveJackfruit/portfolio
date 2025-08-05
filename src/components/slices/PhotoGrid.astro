@@ -35,6 +35,8 @@ const gridTitle = slice.primary.section_title
 
         const alt = fullImage.alt || ''
         const title = item.title || fullImage.alt || ''
+        const hasCaption = item.title || item.description
+        const label = alt || title || item.description
 
         return (
           <div class="grid-item">
@@ -44,6 +46,7 @@ const gridTitle = slice.primary.section_title
                 data-gallery-anchor
                 data-pswp-width={fullImage.dimensions?.width || 800}
                 data-pswp-height={fullImage.dimensions?.height || 600}
+                aria-label={label}
               >
                 <img
                   src={thumbnailPhotoUrl(gridImage2x.url)}
@@ -57,7 +60,7 @@ const gridTitle = slice.primary.section_title
                   fetchpriority="high"
                 />
               </a>
-              {(item.title || item.description) && (
+              {hasCaption && (
                 <figcaption data-pswp-caption>
                   {item.title && <div class="image-title">{item.title}</div>}
                   {item.description && (
