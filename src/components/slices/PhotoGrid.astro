@@ -59,7 +59,7 @@ const gridTitle = slice.primary.section_title
               </a>
               {(item.title || item.description) && (
                 <figcaption data-pswp-caption>
-                  <div class="image-title">{item.title}</div>
+                  {item.title && <div class="image-title">{item.title}</div>}
                   {item.description && (
                     <div class="image-description">{item.description}</div>
                   )}
@@ -90,7 +90,7 @@ const gridTitle = slice.primary.section_title
   }
 
   figcaption {
-    padding: 10px 0 0;
+    padding: 0.55rem 0 0;
     color: #737373;
     text-align: left;
   }
@@ -101,7 +101,10 @@ const gridTitle = slice.primary.section_title
 
   .image-description {
     font-size: 0.7rem;
-    margin-top: 10px;
+  }
+
+  .image-title + .image-description {
+    margin-top: 0.3rem;
   }
 
   .photo-grid {
@@ -130,8 +133,10 @@ const gridTitle = slice.primary.section_title
 
   .grid-item {
     position: relative;
-    margin-bottom: var(--item-gutter);
     text-align: center;
+    &:not(:nth-last-child(-n + 2)) {
+      margin-bottom: var(--item-gutter);
+    }
 
     p,
     h3 {
