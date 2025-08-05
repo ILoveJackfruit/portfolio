@@ -21,6 +21,17 @@ const projects = await Promise.all(
 ---
 
 <BaseLayout>
+  <nav>
+    <ul>
+      {
+        projects.map((item) => (
+          <li>
+            <a href={item.href}>{item.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
   <article class="container">
     <div class="projects">
       {
@@ -29,6 +40,7 @@ const projects = await Promise.all(
             {item.thumbnail && item.thumbnail.url && (
               <div class="thumbnail">
                 <a href={item.href}>
+                  <h3>{item.title}</h3>
                   <img
                     src={item.thumbnail.url}
                     srcset={`${item.thumbnail.url} 1x, ${item.thumbnail.retina.url} 2x`}
@@ -37,7 +49,6 @@ const projects = await Promise.all(
                     height={item.thumbnail.dimensions?.height || 600}
                     loading="lazy"
                   />
-                  <h3>{item.title}</h3>
                 </a>
               </div>
             )}
@@ -48,6 +59,26 @@ const projects = await Promise.all(
   </article>
 
   <style>
+    nav {
+      display: none;
+
+      @media (min-width: 768px) {
+        display: block;
+        text-transform: lowercase;
+
+        position: fixed;
+        top: 6.66rem;
+        right: 2.22rem;
+        z-index: 1;
+
+        text-align: right;
+        font-style: italic;
+      }
+
+      ul {
+        list-style: none;
+      }
+    }
     .container {
       margin-top: 2.2rem;
       max-width: 1720px;
@@ -72,34 +103,39 @@ const projects = await Promise.all(
         margin: 0 auto;
         position: relative;
 
-        h3 {
-          visibility: hidden;
-          opacity: 0;
+        @media (min-width: 768px) {
+          h3 {
+            visibility: hidden;
+            opacity: 0;
+            text-transform: lowercase;
 
-          .thumbnail:hover & {
-            visibility: visible;
-            opacity: 1;
+            .thumbnail:hover & {
+              visibility: visible;
+              opacity: 1;
+            }
           }
         }
       }
 
       h3 {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        top: 0;
-        transition: all 0.3s ease;
-        padding: 1.6rem;
+        @media (min-width: 768px) {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          top: 0;
+          transition: all 0.3s ease;
+          padding: 1.6rem;
 
-        background-color: rgba(255, 255, 255, 0.8);
+          background-color: rgba(255, 255, 255, 0.8);
 
-        color: #000;
-        text-wrap: pretty;
-        font-size: clamp(1.2rem, calc(0.2rem + 2vw), 1.8rem);
+          color: #000;
+          text-wrap: pretty;
+          font-size: clamp(1.2rem, calc(0.2rem + 2vw), 1.8rem);
 
-        @media (min-width: 1200px) {
-          padding: 2.4rem;
+          @media (min-width: 1200px) {
+            padding: 2.4rem;
+          }
         }
       }
     }

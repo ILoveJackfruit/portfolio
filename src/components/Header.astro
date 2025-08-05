@@ -44,6 +44,7 @@ const isCurrentPage = (href: string) => {
 <style>
   header {
     @media (min-width: 768px) {
+      pointer-events: none;
       position: sticky;
       top: 0;
       left: 0;
@@ -59,19 +60,19 @@ const isCurrentPage = (href: string) => {
     width: 100%;
     max-width: calc(var(--container-width) * 2.8);
     margin: 0 auto;
-    padding: 2.22rem 2.22rem 6.66rem 2.22rem;
+    padding: 2.22rem 2.22rem 2.22rem 2.22rem;
 
     @media (min-width: 768px) {
-
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+      padding-bottom: 6.66rem;
     }
   }
 
   .site-title {
+    pointer-events: auto;
     font-size: 1.4rem;
-    flex-grow: 1;
     text-align: left;
     font-weight: 400;
     font-style: italic;
@@ -82,6 +83,7 @@ const isCurrentPage = (href: string) => {
   }
 
   nav {
+    pointer-events: auto;
     font-size: 1.11rem;
 
     ul {
