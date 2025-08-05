@@ -2,6 +2,26 @@
 
 A minimalist, fast, content-managed portfolio site for a photographer. Built with Astro and Prismic, deployed on Cloudflare Pages.
 
+
+<!-- @import "[TOC]" {cmd="toc" depthFrom=2 depthTo=6 orderedList=false} -->
+
+<!-- code_chunk_output -->
+
+- [🧠 Tech Overview](#-tech-overview)
+- [🚀 Getting Started](#-getting-started)
+- [⚙️ Commands](#️-commands)
+- [📂 Project Structure](#-project-structure)
+- [🔹 How It Works](#-how-it-works)
+  - [📖 Content Management](#-content-management)
+  - [🧠 Typing](#-typing)
+  - [🖼️ Image Handling](#️-image-handling)
+- [📦 Deployment (Cloudflare Pages)](#-deployment-cloudflare-pages)
+- [👤 Author & Contact](#-author--contact)
+
+<!-- /code_chunk_output -->
+
+
+
 ---
 
 ## 🧠 Tech Overview
@@ -54,8 +74,6 @@ Dev server runs at `http://localhost:4321`.
 │   ├── pages/              # Astro routes: /, /projects, /portraits, etc.
 │   ├── styles/             # Global, reset, photoswipe CSS
 │   ├── types.generated.ts  # Auto-generated Prismic types
-├── .editorconfig
-├── .gitignore
 ├── astro.config.mjs        # Astro config
 ├── package.json
 ├── tsconfig.json
@@ -70,8 +88,6 @@ Dev server runs at `http://localhost:4321`.
 
 - All content comes from Prismic.
 - Uses **SliceZone architecture**, so components like `PhotoGrid` or `RichText` are slice-driven.
-- Prismic content types:
-  - `homepage`, `page`, `project`, `page_portraits`, `projects_page`
 
 ### 🧠 Typing
 
@@ -91,60 +107,15 @@ Dev server runs at `http://localhost:4321`.
 
 ---
 
-### 🧬 Routing
-
-Astro's file-based routing is enhanced by dynamic Prismic routes:
-
-- `/projects/[uid].astro` → Individual project pages
-- `/[uid].astro` → Generic content pages
-- Content-to-URL mapping is configured in `src/modules/prismic.ts` under `routes`
-
----
-
-### 🚄 Custom Components
-
-| Component         | Description                                          |
-| ----------------- | ---------------------------------------------------- |
-| `SliceZone.astro` | Orchestrates which component to render per slice     |
-| `PhotoGrid.astro` | Renders responsive grid layout with lightbox         |
-| `RichText.astro`  | Renders rich text from CMS using `Text.astro`        |
-| `Text.astro`      | Styled wrapper for rich text, with semantic defaults |
-
----
-
 ## 📦 Deployment (Cloudflare Pages)
 
-1. Set up the GitHub repo with Cloudflare Pages.
-2. In Cloudflare:
-   - Framework preset: Astro
-   - Build command: `npm run build`
-   - Output directory: `dist`
+Deployment happens automatically whenever you push to the `main` branch of the GitHub repository.
 
-3. Add required env vars for Prismic if needed (e.g., preview tokens).
-
----
-
-## 🚜 Maintenance Notes
-
-- **CMS Edits:** All content is managed on [Prismic](https://johanna.prismic.io/).
-- **Style Tweaks:** Global styles live in `src/styles/`, mostly plain CSS.
-- **New Pages:** Add Prismic docs and create a `[uid].astro` route if needed.
-- **Image Issues?** Check if the Prismic image URL includes unwanted params (like `auto=compress`).
-
----
-
-## 🚒 Troubleshooting
-
-| Problem                      | Solution                                          |
-| ---------------------------- | ------------------------------------------------- |
-| Missing types                | Run `npm run prismic-types`                       |
-| Prismic content not updating | Rebuild and redeploy                              |
-| Lightbox not working         | Check DOM structure for `data-gallery-*` attrs    |
-| Astro errors                 | Validate types, check for correct `uid` in routes |
+Each published change done in Prismic will trigger a rebuild and redeploy of the site via a Cloudflare Pages webhook.
 
 ---
 
 ## 👤 Author & Contact
 
 Site for [Johanna Maria Dietz](https://johannamariadietz.com).
-Built & maintained with ❤️ by a helpful dev friend.
+Built & maintained with ❤️ by [Chris](https://kaisermann.me).
