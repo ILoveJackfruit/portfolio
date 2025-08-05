@@ -21,42 +21,44 @@ const projects = await Promise.all(
 ---
 
 <BaseLayout>
-  <nav>
-    <ul>
-      {
-        projects.map((item) => (
-          <li>
-            <a href={item.href}>{item.title}</a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-  <article class="container">
-    <div class="projects">
-      {
-        projects.map((item, i) => (
-          <div class="project" data-index={i}>
-            {item.thumbnail && item.thumbnail.url && (
-              <div class="thumbnail">
-                <a href={item.href}>
-                  <h3>{item.title}</h3>
-                  <img
-                    src={item.thumbnail.url}
-                    srcset={`${item.thumbnail.url} 1x, ${item.thumbnail.retina.url} 2x`}
-                    alt={item.thumbnail.alt || ''}
-                    width={item.thumbnail.dimensions?.width || 800}
-                    height={item.thumbnail.dimensions?.height || 600}
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-            )}
-          </div>
-        ))
-      }
-    </div>
-  </article>
+  <div class="container">
+    <nav>
+      <ul>
+        {
+          projects.map((item) => (
+            <li>
+              <a href={item.href}>{item.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <article>
+      <div class="projects">
+        {
+          projects.map((item, i) => (
+            <div class="project" data-index={i}>
+              {item.thumbnail && item.thumbnail.url && (
+                <div class="thumbnail">
+                  <a href={item.href}>
+                    <h3>{item.title}</h3>
+                    <img
+                      src={item.thumbnail.url}
+                      srcset={`${item.thumbnail.url} 1x, ${item.thumbnail.retina.url} 2x`}
+                      alt={item.thumbnail.alt || ''}
+                      width={item.thumbnail.dimensions?.width || 800}
+                      height={item.thumbnail.dimensions?.height || 600}
+                      loading="lazy"
+                    />
+                  </a>
+                </div>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </article>
+  </div>
 
   <style>
     nav {
@@ -77,11 +79,11 @@ const projects = await Promise.all(
 
       ul {
         list-style: none;
+        padding: 0;
       }
     }
     .container {
-      margin-top: 2.2rem;
-      max-width: 1720px;
+      position: relative;
     }
 
     .projects {
