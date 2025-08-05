@@ -2,16 +2,19 @@
   navigation: auto;
 }
 
+:root {
+  --container-width: 750px;
+}
+
 html,
 body {
-  overflow-x: hidden;
   font-size: 18px;
 }
 
 body {
   background-color: #fff;
   color: #000;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Lora', serif;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -55,13 +58,14 @@ h3 {
   margin-right: auto;
   margin-left: auto;
   width: 100%;
+  max-width: var(--container-width);
 
   @media (min-width: 768px) {
-    max-width: 750px;
+    --container-width: 750px;
   }
 
   @media (min-width: 992px) {
-    max-width: 970px;
+    --container-width: 970px;
   }
 }
 

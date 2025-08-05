@@ -22,51 +22,53 @@ const gridTitle = slice.primary.section_title
 <div class="photo-grid" data-gallery>
   <div class="grid-sizer"></div>
   <div class="gutter-sizer"></div>
-  {
-    gridItems.map((item) => {
-      if (!item.image || !item.image.url) {
-        return null
-      }
+  <div style="display:contents">
+    {
+      gridItems.map((item) => {
+        if (!item.image || !item.image.url) {
+          return null
+        }
 
-      const fullImage = item.image
-      const gridImage1x = item.image['grid-1x']
-      const gridImage2x = item.image['grid-2x']
+        const fullImage = item.image
+        const gridImage1x = item.image['grid-1x']
+        const gridImage2x = item.image['grid-2x']
 
-      const alt = fullImage.alt || ''
-      const title = item.title || fullImage.alt || ''
+        const alt = fullImage.alt || ''
+        const title = item.title || fullImage.alt || ''
 
-      return (
-        <figure class="grid-item" data-gallery-item>
-          <a
-            href={fullImage.url}
-            data-gallery-anchor
-            data-pswp-width={fullImage.dimensions?.width || 800}
-            data-pswp-height={fullImage.dimensions?.height || 600}
-          >
-            <img
-              src={photoUrl(fullImage.url)}
-              srcset={`${photoUrl(gridImage1x.url)} 1x, ${photoUrl(gridImage2x.url)} 2x`}
-              alt={alt}
-              width={gridImage1x?.dimensions?.width || 800}
-              height={gridImage1x?.dimensions?.height || 600}
-              title={title}
-              decoding="auto"
-              loading="lazy"
-              fetchpriority="high"
-            />
-          </a>
-          {(item.title || item.description) && (
-            <figcaption data-pswp-caption>
-              <div class="image-title">{item.title}</div>
-              {item.description && (
-                <div class="image-description">{item.description}</div>
-              )}
-            </figcaption>
-          )}
-        </figure>
-      )
-    })
-  }
+        return (
+          <figure class="grid-item" data-gallery-item>
+            <a
+              href={fullImage.url}
+              data-gallery-anchor
+              data-pswp-width={fullImage.dimensions?.width || 800}
+              data-pswp-height={fullImage.dimensions?.height || 600}
+            >
+              <img
+                src={photoUrl(fullImage.url)}
+                srcset={`${photoUrl(gridImage1x.url)} 1x, ${photoUrl(gridImage2x.url)} 2x`}
+                alt={alt}
+                width={gridImage1x?.dimensions?.width || 800}
+                height={gridImage1x?.dimensions?.height || 600}
+                title={title}
+                decoding="auto"
+                loading="lazy"
+                fetchpriority="high"
+              />
+            </a>
+            {(item.title || item.description) && (
+              <figcaption data-pswp-caption>
+                <div class="image-title">{item.title}</div>
+                {item.description && (
+                  <div class="image-description">{item.description}</div>
+                )}
+              </figcaption>
+            )}
+          </figure>
+        )
+      })
+    }
+  </div>
 </div>
 
 <style>
@@ -76,7 +78,7 @@ const gridTitle = slice.primary.section_title
   }
 
   a {
-    display: block;
+    display: inline-block;
     outline: none;
     text-decoration: none;
   }
@@ -86,12 +88,11 @@ const gridTitle = slice.primary.section_title
   }
 
   figcaption {
-    padding: 10px 5px 0 5px;
-    font-size: 0.9rem;
+    padding: 10px 0 0;
+    color: #737373;
   }
 
   .image-title {
-    font-weight: bold;
     font-size: 1rem;
   }
 
@@ -101,26 +102,84 @@ const gridTitle = slice.primary.section_title
   }
 
   .photo-grid {
-    --item-margin: 30px;
-    --item-gutter: 2%;
+    --item-gutter: 8%;
+    --item-cols: 2;
+    --item-width: calc((100% - var(--item-gutter)) / var(--item-cols));
+
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: var(--item-gutter);
-    margin-bottom: calc(-1 * var(--item-margin));
+
+    margin-left: auto;
+    margin-right: auto;
 
     @media (min-width: 768px) {
-      --item-margin: 60px;
+      --item-gutter: 4%;
+      max-width: 90dvw;
+    }
+
+    @media (min-width: 1400px) {
+      --item-gutter: 10%;
+      max-width: calc(100dvw * 0.45);
     }
   }
 
   .grid-item {
     position: relative;
-    margin-bottom: calc(var(--item-margin));
+    margin-bottom: var(--item-gutter);
 
     p,
     h3 {
       margin: 10px 5px 0;
     }
+
+    @media (min-width: 768px) {
+      &:nth-child(odd) {
+        text-align: right;
+      }
+
+      &:nth-child(even) {
+        text-align: left;
+      }
+
+      &:nth-child(n) {
+        margin-left: calc(var(--item-gutter) * 0.2);
+        text-align: center;
+        /* background: red; */
+      }
+
+      &:nth-child(2n) {
+        margin-left: calc(var(--item-gutter) * 0.2);
+        margin-top: calc(var(--item-gutter) * 0.15);
+        text-align: left;
+        /* background: blue; */
+      }
+
+      &:nth-child(3n) {
+        margin-left: calc(var(--item-gutter) * 0.24);
+        margin-top: calc(-1 * var(--item-gutter) * 0.15);
+        text-align: center;
+        /* background: green; */
+      }
+
+      &:nth-child(4n) {
+        margin-left: calc(-1 * var(--item-gutter) * 0.15);
+        text-align: left;
+        /* background: yellow; */
+      }
+
+      &:nth-child(5n) {
+        margin-left: calc(-1 * var(--item-gutter) * 0.2);
+        text-align: right;
+        /* background: orange; */
+      }
+    }
+  }
+
+  .gutter-sizer,
+  .grid-sizer {
+    position: absolute;
   }
 
   .gutter-sizer {
@@ -131,7 +190,7 @@ const gridTitle = slice.primary.section_title
   .grid-item {
     width: 100%;
     @media (min-width: 768px) {
-      width: 49%;
+      width: var(--item-width);
     }
 
     img {

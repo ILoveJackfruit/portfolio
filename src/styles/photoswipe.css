@@ -9,3 +9,7 @@
 .pswp__img--placeholder--blank {
   display: none !important;
 }
+
+.pswp__dynamic-caption--aside {
+  margin-top: 120px;
+}

@@ -238,7 +238,101 @@ export interface PagePortraitsDocumentDataBodyPhotoGridSliceItem {
  */
 export type PagePortraitsDocumentDataBodyPhotoGridSlice = prismic.Slice<"photo_grid", Simplify<PagePortraitsDocumentDataBodyPhotoGridSlicePrimary>, Simplify<PagePortraitsDocumentDataBodyPhotoGridSliceItem>>
 
-type PagePortraitsDocumentDataBodySlice = PagePortraitsDocumentDataBodyPhotoGridSlice
+/**
+ * Primary content in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+ */
+export interface PagePortraitsDocumentDataBodyRowportraitgridSlicePrimary {
+	/**
+	 * Left column Horizontal Alignment field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: left
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.left_column_horizontal_alignment
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	left_column_horizontal_alignment: prismic.SelectField<"left" | "right", "filled">;
+	
+	/**
+	 * Left Column Vertical Alignment field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: top
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.left_column_vertical_alignment
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	left_column_vertical_alignment: prismic.SelectField<"top" | "bottom", "filled">;
+	
+	/**
+	 * Left Column Size field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: Between 1..12
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.left_column_size
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	left_column_size: prismic.NumberField;
+	
+	/**
+	 * Left Column Image field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.left_column_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	left_column_image: prismic.ImageField<"grid">;
+	
+	/**
+	 * Right Column Horizontal Alignment field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: left
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.right_column_horizontal_alignment
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	right_column_horizontal_alignment: prismic.SelectField<"left" | "right", "filled">;
+	
+	/**
+	 * Right Column Vertical Alignment field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: top
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.right_column_vertical_alignment
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	right_column_vertical_alignment: prismic.SelectField<"top" | "bottom", "filled">;
+	
+	/**
+	 * Right Column Size field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: Between 1..12
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.right_column_size
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	right_column_size: prismic.NumberField;
+	
+	/**
+	 * Right Column Image field in *page_portraits → Slice zone → RowPortraitGrid → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page_portraits.body[].rowportraitgrid.primary.right_column_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	right_column_image: prismic.ImageField<"grid">;
+}
+
+/**
+ * Slice for *page_portraits → Slice zone*
+ */
+export type PagePortraitsDocumentDataBodyRowportraitgridSlice = prismic.Slice<"rowportraitgrid", Simplify<PagePortraitsDocumentDataBodyRowportraitgridSlicePrimary>, never>
+
+type PagePortraitsDocumentDataBodySlice = PagePortraitsDocumentDataBodyPhotoGridSlice | PagePortraitsDocumentDataBodyRowportraitgridSlice
 
 /**
  * Content for page_portraits documents
@@ -476,6 +570,7 @@ declare module "@prismicio/client" {
 			PagePortraitsDocumentData,
 			PagePortraitsDocumentDataBodyPhotoGridSlicePrimary,
 			PagePortraitsDocumentDataBodyPhotoGridSliceItem,
+			PagePortraitsDocumentDataBodyRowportraitgridSlicePrimary,
 			PagePortraitsDocumentDataBodySlice,
 			ProjectDocument,
 			ProjectDocumentData,

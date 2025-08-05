@@ -10,4 +10,6 @@ type Props = {
 const { slice } = Astro.props
 ---
 
-<Text set:html={asRichTextHTML(slice.primary.content)} />
+<div class="container">
+  <Text set:html={asRichTextHTML(slice.primary.content)} />
+</div>
