@@ -12,12 +12,24 @@ export const repositoryName = prismic.getRepositoryName(entrypoint)
 /** @type {prismic.ClientConfig['routes']} **/
 const routes = [
   {
+    type: 'homepage',
+    path: '/',
+  },
+  {
     type: 'page',
     path: '/:uid',
   },
   {
     type: 'project',
     path: '/projects/:uid',
+  },
+  {
+    type: 'page_portraits',
+    path: '/portraits',
+  },
+  {
+    type: 'projects_page',
+    path: '/projects',
   },
 ]
 
