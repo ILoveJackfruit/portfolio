@@ -89,7 +89,7 @@ const gridTitle = slice.primary.section_title
 
   figure {
     margin: 0;
-    display: inline-block;
+    display: block;
   }
 
   figcaption {
@@ -112,38 +112,38 @@ const gridTitle = slice.primary.section_title
 
   .photo-grid {
     --grid-padding-x: 1rem;
-    --item-gutter: 4%;
+    --item-gutter: 3.6rem;
     --item-cols: 2;
     --item-width: calc((100% - var(--grid-padding-x) * 2));
 
+    /** Flex for when masonry is not active and layout has minimal shift */
     display: flex;
     flex-wrap: wrap;
     gap: var(--item-gutter);
 
+
+    margin-bottom: calc(-1 * var(--item-gutter));
     padding: 0 var(--grid-padding-x);
     margin-left: auto;
     margin-right: auto;
 
     @media (min-width: 768px) {
-      ---grid-padding-x: 0;
+      --grid-padding-x: 0;
       --item-width: calc((100% - var(--item-gutter)) / var(--item-cols));
-      --item-gutter: 4%;
       padding: 0;
-      max-width: 90dvw;
+      max-width: 90vw;
     }
 
     @media (min-width: 1200px) {
-      --item-gutter: 6%;
-      max-width: min(calc(100dvw * 0.65), 1200px);
+      --item-gutter: 5.2rem;
+      max-width: min(calc(100vw * 0.65), 1200px);
     }
   }
 
   .grid-item {
     position: relative;
     text-align: center;
-    &:not(:nth-last-child(-n + 2)) {
-      margin-bottom: var(--item-gutter);
-    }
+    margin-bottom: var(--item-gutter);
 
     p,
     h3 {
