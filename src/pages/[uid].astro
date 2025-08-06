@@ -20,7 +20,7 @@ const title = asText(page.data.title)
 const content = asRichTextHTML(page.data.content)
 ---
 
-<BaseLayout>
+<BaseLayout title={title}>
   <article data-gallery class="container">
     <h2 class="page-title" set:html={title} />
     <RichTextContent set:html={content} />

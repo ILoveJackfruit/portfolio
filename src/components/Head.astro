@@ -4,10 +4,12 @@ type Props = {
   description?: string | undefined
 }
 
-const {
-  title = 'Portfolio - Johanna Maria Dietz',
-  description = 'The portfolio of Johanna Maria Dietz',
-} = Astro.props
+const { title, description = 'The portfolio of Johanna Maria Dietz' } =
+  Astro.props
+
+const actualTitle = title
+  ? `${title} | Johanna Maria Dietz`
+  : 'Johanna Maria Dietz'
 ---
 
 <head>
@@ -15,7 +17,12 @@ const {
   <meta name="description" property="og:description" content={description} />
   <meta name="viewport" content="width=device-width" />
   <meta name="generator" content={Astro.generator} />
-  <title>{title}</title>
+  <meta
+    name="developer"
+    content="Christian Kaisermann <christian@kaisermann.me>"
+  />
+
+  <title>{actualTitle}</title>
 
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

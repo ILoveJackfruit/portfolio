@@ -9,7 +9,7 @@ const page = await prismicClient.getSingle('page_portraits')
 const slices = page.data.body
 ---
 
-<BaseLayout>
+<BaseLayout title="Portraits">
   <article>
     <SliceZone slices={slices} />
   </article>

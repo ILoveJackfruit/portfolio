@@ -23,11 +23,13 @@ export async function getStaticPaths() {
 
 const page = Astro.props
 const slices = page.data.body
+
+const pageTitle = page.data.title as string
 ---
 
-<RootLayout>
+<RootLayout title={pageTitle}>
   <article>
-    <h2 class="page-title">{page.data.title}</h2>
+    <h2 class="page-title">{pageTitle}</h2>
     <div>
       <SliceZone slices={slices} />
     </div>
