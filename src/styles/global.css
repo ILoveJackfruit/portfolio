@@ -3,11 +3,13 @@
 }
 
 :root {
+  --container-padding-x: 1rem;
   --container-width: 750px;
   --header-max-width: calc(var(--container-width) * 1.9);
-  --header-padding-x: 2.22rem;
+  --header-padding-x: var(--container-padding-x);
 
   @media (min-width: 768px) {
+    --header-padding-x: 2.22rem;
     --container-width: 750px;
   }
 
@@ -64,8 +66,8 @@ h3 {
 }
 
 .container {
-  padding-right: 1rem;
-  padding-left: 1rem;
+  padding-right: var(--container-padding-x);
+  padding-left: var(--container-padding-x);
   margin-right: auto;
   margin-left: auto;
   width: 100%;
