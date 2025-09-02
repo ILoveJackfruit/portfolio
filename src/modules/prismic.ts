@@ -1,7 +1,7 @@
 import * as prismic from '@prismicio/client'
 import { asHTML } from '@prismicio/helpers'
 
-const entrypoint = 'https://johanna.cdn.prismic.io/api/v2'
+const entrypoint = 'https://lotsofs.cdn.prismic.io/api/v2'
 
 /**
  * The project's Prismic repository name.

@@ -1,7 +1,6 @@
-# 📸 Johanna Maria Dietz — Photography Portfolio
+# 📸 LotsOfs.Fun — Photography Portfolio
 
 A minimalist, fast, content-managed portfolio site for a photographer. Built with Astro and Prismic, deployed on Cloudflare Pages.
-
 
 <!-- @import "[TOC]" {cmd="toc" depthFrom=2 depthTo=6 orderedList=false} -->
 
@@ -19,8 +18,6 @@ A minimalist, fast, content-managed portfolio site for a photographer. Built wit
 - [👤 Author & Contact](#-author--contact)
 
 <!-- /code_chunk_output -->
-
-
 
 ---
 
@@ -41,7 +38,7 @@ A minimalist, fast, content-managed portfolio site for a photographer. Built wit
 ## 🚀 Getting Started
 
 ```bash
-git clone https://github.com/dietz-johanna-bit/portfolio.git
+git clone https://github.com/ILoveJackfruit/portfolio.git
 cd portfolio
 npm install
 npm run dev
@@ -117,5 +114,5 @@ Each published change done in Prismic will trigger a rebuild and redeploy of the
 
 ## 👤 Author & Contact
 
-Site for [Johanna Maria Dietz](https://johannamariadietz.com).
+Site for [Lots.ofs](https://lotsofs.fun/).
 Built & maintained with ❤️ by [Chris](https://kaisermann.me).

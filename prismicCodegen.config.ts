@@ -2,7 +2,7 @@ import type { Config } from 'prismic-ts-codegen'
 
 const config: Config = {
   output: './src/types.generated.ts',
-  repositoryName: 'johanna',
+  repositoryName: 'lotsofs',
   accessToken:
     'MC5hSTRRMlJJQUFCNEFjSkVt.c--_ve-_ve-_ve-_ve-_vWJ8Ce-_ve-_ve-_vWh1fhbvv73vv70s77-9PD4J77-9UlVp77-977-9U3bvv70',
   customTypesAPIToken:

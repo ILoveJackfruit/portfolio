@@ -4,12 +4,9 @@ type Props = {
   description?: string | undefined
 }
 
-const { title, description = 'The portfolio of Johanna Maria Dietz' } =
-  Astro.props
+const { title, description = 'The portfolio of Lots.Ofs' } = Astro.props
 
-const actualTitle = title
-  ? `${title} | Johanna Maria Dietz`
-  : 'Johanna Maria Dietz'
+const actualTitle = title ? `${title} | Lots.Ofs` : 'Lots.Ofs'
 ---
 
 <head>

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://johannamariadietz.com',
+  site: 'https://lotsofs.fun',
 
   image: {
     domains: ['images.prismic.io'],
